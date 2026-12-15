@@ -2,9 +2,10 @@
 
 ## Complex Recipes/Block Recipes
 
-We have extended the `@Block` macro to double as a recipe for blocks.
-They can now be used to define a layout of Blocks, which can also be plotted to by the block recipe.
-This could be used, for example, to define a new block which creates an Axis and a plot based on user arguments and automatically adds a Legend and/or Colorbar to its internal layout.
+Plot recipes allow you to define a new plot as a combination of other .
+The same is now possible with blocks.
+You can define a new block type with `@Block` and implement it as a combination of other blocks in a layout with a `initialize_block!` method.
+The result can then be placed in a figure like any other block.
 
 ```julia
 # no-eval
@@ -16,15 +17,9 @@ block = MyBlock(fig[1, 1], rand(10))
 fig, block = MyBlock(rand(10))
 ```
 
-### Block Recipe Interface
+### Short example
 
-Block recipes are similar to plot recipes.
-To define one the `@block` macro is used to define a new block type, similar to how `@recipe` is used for plots.
-Then an `initialize_block!()` method is implemented to add blocks and plots to the new block type, similar to how `plot!()` adds other plots to a recipe plot.
-
-#### Small example
-
-A bare bones version of the `MyBlock` recipe may look like this:
+A fairly minimal `MyBlock` implementation may look like this:
 
 ```julia
 @Block MyBlock (positions,) begin
@@ -47,31 +42,33 @@ f, b = MyBlock(rand(10), color = :orange)
 ```
 
 The `@Block` macro defines the name of the new block as `MyBlock`.
-It then defines the converted arguments as `positions`.
-Unlike with `@recipe` this is currently required for blocks.
+It then defines the name for converted arguments as `positions`.
 Finally it defines a single attribute `color` with a docstring in an `@attributes begin ... end` block.
+Note that blocks require converted arguments to be named for argument processing to succeed.
+There is no fallback name like in `@recipe`.
 
-Following that is an overload of `conversion_trait` for the new block type.
+After the macro there is an overload of `conversion_trait` for the new block type.
 This tells the conversion pipeline how to convert the arguments given to `MyBlock`.
 The result will be contained in `block.positions`, just like with `@recipe`.
 
-The final part is the `initialize_block!(b::MyBlock)` implementation.
-As you can see other blocks can be added to the parent block `b` as if it were a figure.
-Plots can be added to any axis-like added to `b`.
-The attributes of MyBlock can be accessed an passed around with `b.attribute_name` just like with plot recipes.
+The final part is the `initialize_block!(b::MyBlock)` implementation, which is analogous to `plot!(p::MyPlot)` for plot recipes.
+Here the blocks that make up `MyBlock` are added to the parent `b`.
+For this, the parent block acts like a `GridLayout` or `Figure`.
+Note that plots can also be added in a Block recipe, given an appropriate axis is created.
+
 
 #### Working with recipe blocks
 
-A content of a recipe block can be accessed and manipulated in the same way it does in `initialize_block!()` once it is created.
+The content of a recipe block can be accessed and manipulated in the same way it is in `initialize_block!()`.
 If you wanted to add another plot to the axis of `MyBlock` you could do so with `plot!(b[1, 1], ...)`.
-If you wanted to add another block, you can add it with `Label(b[-1, 1], "Title")`.
+If you wanted to add another block, you can add it with e.g. `Label(b[-1, 1], "Title")`.
 If you want to get the Axis block out of `b`, you can grab it from `ax = b.blocks[1]`.
-From there you can access the plots added to the axis `ax.plots`.
+From there you can access the plots added to the axis `ax.scene.plots`.
 
 #### `@Block` macro
 
 The example above does not include all the options the `@Block` macro provides.
-A more feature complete example would be
+A more feature complete example would be:
 
 ```julia
 # no-eval
@@ -115,7 +112,11 @@ The main change for them is that attributes moved from fields to a compute graph
 This should not break old `initialize_block!()` implementations, as attributes can be accessed the same way they did before and they can be treated as Observables.
 Using `notify(block.attribute)` to initialize observable chains of a block should also continue to work, even if the attribute is now a compute graph node.
 
+
+
 ## Dim Converts
+
+### General
 
 Dim converts are Makie's system for handling dates and time, units, categorical data and other data that needs to synchronize across plots.
 Up until 0.25, this only worked with `x, y` and `x, y, z` data, meaning data where each plot argument represents one dimension and either 2 or 3 were present.
@@ -170,13 +171,104 @@ end
 Note that the default `argument_dims` can already handle point-like data and x, y(, z) data.
 If included via `argument_dim_kwargs` it will also handle `direction` and `orientation`.
 
+### Color dim converts
+
+Dim converts have been made available for `color` inputs or more specifically values that map to colors through colormapping.
+This does not just affect the `color` attributes, but also color-like arguments like the matrix passed to a `heatmap`.
+As such the following can now be processed:
+
+```julia
+using CairoMakie
+using Dates
+
+f, a, p = heatmap(Second.(rand(1:60, 10, 10)))
+Colorbar(f[1, 2], p)
+f
+```
+
+Arguments that use the color dim convert should be marked as dimension 4 in `Makie.argument_dims`.
+If needed, the arguments will then be processed by color dim converts.
+
+Note that color dim converts are not shared across plots by default.
+If you want two plots to use the same dim convert you have to explicitly pass `plot!(..., color_dim_convert = other.color_dim_convert)`.
+The reason for this is that color values interact with a bunch of other attributes whose handling isn't clear.
+Specifically the colormap, colorrange, lowclip, highclip, nan_color and colorscale could all be required to match for sharing, or allowed to differ, or be something that is shared alongside the dim convert.
 
 
-## Nested Attributes
+## Attributes and Themes
+
+### Observable Wrapping [#5808](https://github.com/MakieOrg/Makie.jl/pull/5808)
+
+`Attributes` used to act as the container for plot and block attributes.
+Since those needed to be updatable, every entry was converted to an Observable.
+Now that we use compute graphs for plot and block attributes, this behavior is no longer needed.
+As such we removed the automatic Observable wrapping from `Attributes` (and the alias `Theme`).
+
+### DocumentedAttributes Refactor [#5620](https://github.com/MakieOrg/Makie.jl/pull/5620)
+
+We have refactored `DocumentedAttributes`, which represents the default attributes of a `Plot` and now also `Block`.
+While most of this refactor is internal, it may still be useful to explain the new state of things.
+
+`DocumentedAttributes` are created with `@recipe`, `@Block` (inside an `@attributes` block) or more directly by `@DocumentedAttributes`.
+All of them are now processed by the same underlying code and follow the same syntax.
+Ignoring nested attributes (discussed below), the current syntax is basically just a combination of what plots and blocks used.
+
+```julia
+# no-eval
+dattr = @DocumentedAttributes begin
+    # simple, undocumented entry
+    attr = 1
+
+    # with documentation
+    "This sets the color of something"
+    color = :red
+
+    # type annotations (currently ignored by plots)
+    typed::Float32 = 1f0
+
+    # Inherited from theme, with 1 as the fallback value
+    themed_attr = @inherit theme_key 1
+    # There are a lot of variants of this. Variations include:
+    # - `theme_key` can be a Symbol, or a tuple of either for nested theme entries.
+    # - The fallback value can be omitted.
+    # - A callback can be added as the first value @inherit callback theme_key fallback
+    # - Inherit(...) and inherit(...) can be used instead of @inherit
+
+    # Other `DocumentedAttributes` can be inserted with:
+    other_attr...
+    # Typically: `Makie.mixin_generic_plot_attributes()...`
+    # Or: `Makie.filtered_attributes(Scater, exclude/allow = ...)
+end
+```
+
+Note that blocks now always insert a few layouting related attributes via `Makie.mixin_block_layout_attributes()...`.
+If these aren't changed (added with a different value or docstring) they can be omitted.
+
+The refactor also touched the initialization of Plot and Block attributes.
+There may be some subtle changes here due to bugs/unclear behavior.
+They now prioritize different sources consistently, in the following order:
+
+1. Keyword Arguments
+2. Attribute passthrough (e.g. `attr` in `plot!(parent, attr, args...; kwargs...))
+3. Theme overwrites, i.e. `theme[Plot/Block type][attribute name]`
+4. Defaults from `DocumentedAttributes`
+   1. If the entry inherits, use `theme[theme_key]`, otherwise the value
+   2. If the entry can't inherit, use the `fallback`
+
+### Attribute Deprecations [#5903](https://github.com/MakieOrg/Makie.jl/pull/5903)
+
+You can now use `@deprecate old new` within `@recipe`, `@DocumentedAttributes` or the `@attributes` section of `@Block` to mark an attribute as deprecated.
+The `new` attribute needs to be defined normally.
+The `old` one can be defined and will default to the value of the new attribute.
+A custom deprecation warning can be added with a string above the `@deprecate` expression, just like a docstring for normal attributes.
+When creating a plot or Block, both the new and old attributes are added as inputs.
+They content is then merged such that the most recently updated value is available in `attr.new`.
+
+### Nested Plot and Block Attributes [#5482](https://github.com/MakieOrg/Makie.jl/pull/5482), [#5620](https://github.com/MakieOrg/Makie.jl/pull/5620)
 
 With 0.25 nested attributes are now supported directly by the compute graph.
 
-### Makie before 0.25
+#### Makie before 0.25
 
 Since 0.24 nested attributes were more or less broken. Defining them in a recipe
 
@@ -198,11 +290,11 @@ In either case a user could break interactivity by updating `plot.outer = Attrib
 Furthermore calling `myplot(..., outer = (x = 2.0,))` would not validate names and overwrite `outer` entirely rather than merging with the nested defaults.
 All of this is also true for the old `@recipe ... do scene ... end` style of recipes.
 
-### Makie after 0.25
+#### Makie after 0.25
 
 With the 0.25 release nested attributes are now supported in a consistent manner across (new) plot and Block recipes.
 
-#### Nested Attribute Definition
+##### Nested Attribute Definition
 
 `@attributes begin ... end` blocks are used to define nested attributes.
 Docstrings can be added not just to the inner "leaf" attributes, but also to the branches containing them.
@@ -226,7 +318,7 @@ Mixin expressions, e.g. `Makie.documented_attributes(Scatter)...` can also be us
     The old `@recipe .... do scene ... end` style of recipes now translates `Attributes()` to `@attributes` blocks.
     The newer `@recipe ... begin ... end` style does not, and instead continues to treats them as values.
 
-#### Access and Updates
+##### Access and Updates
 
 Nested attributes are converted to individual compute nodes.
 Their names are a merged version of their nesting path, e.g. `Symbol("outer.inner1")`.
@@ -255,7 +347,7 @@ update!(plot, Dict((:outer, :inner1) => 1))
 plot.outer = Dict(:inner1 => 1)
 ```
 
-#### Computations
+##### Computations
 
 Since nested attributes lower to individual compute nodes they can be addressed without problems.
 They can be referred to by a tuple or a merged symbol, or they can directly be passed as a node.
@@ -290,29 +382,7 @@ end
 # creates: plot.outer.output
 ```
 
-### ComputePipeline
-
-On the ComputePipeline side nested input attributes can be added with any of
-
-```julia
-# no-eval
-graph = ComputeGraph()
-add_input!(graph, :outer, :inner1, 1)
-add_input!(graph, (:outer, :inner2), 2)
-add_input!(graph.outer, :inner3, 3) # requires graph.outer to be accessible
-```
-
-Each version saves some nesting information and adds a normal input node with names like `Symbol("outer.inner1")`.
-When accessing `graph.outer`, the nesting information is checked to ensure that this nesting path leads to something.
-If it does a `ComputeGraphView(graph, :outer)` is returned, which acts as a view into the "nested" graph.
-Once the nesting path leads a node, e.g. `graph.outer.inner1`, the view resolves to that node.
-
-Note that manually creating a `ComputeGraphView(graph, name)` will create an unfinished path instead of erroring if `graph[name]` does not yet exist.
-(This can be useful if you want a function to fill out a nesting scope that doesn't yet exist/has no content.)
-
-From here, access and computations work the same as discussed above.
-
-### Old Recipes
+#### Old Recipes
 
 Old recipes, e.g.
 
@@ -348,6 +418,9 @@ end
 
 Note that `?Makie.@DocumentedAttributes` now documents the syntax for attributes within `@recipe`, `@Block` and `Makie.@DocumentedAttributes`.
 
+
+
+
 ## DataInspector [#5241](https://github.com/MakieOrg/Makie.jl/pull/5241)
 
 Makie 0.25 includes a full rework of `DataInspector`.
@@ -358,9 +431,10 @@ From an end-user perspective the changes include:
 - `inspector_label` now consistently works when set in recipe plots
 - `inspector_label` can now be a plain `String` or `Vector{String}` do define a label per plot or per plot element (e.g. marker)
 - the callback version of `inspector_label` is now called with `(::Makie.PlotElement, ::Point)`
-- `DataInspector` is now per scene rather than global, meaning that `DataInspector(axis)` ignores all plots outside the axis
+- `DataInspector` is now per scene rather than global, meaning that `DataInspector(axis)` only considers the plots in the axis.
 - persistent tooltips have been added
 - `inspector_hover` and `inspector_clear` have been removed
+- `DataInspector` attributes have been reorganized into a nested ComputeGraph. For example, `inspector.attributes.indicator_color` is now available as `inspector.attributes.indicator.color` or more simply `inspector.indicator.color`. The tooltip is now also more style-able as more of its attributes are available under `inspector.tooltip.[...]`.
 
 ### Extension
 
@@ -473,71 +547,100 @@ This system may change some more in the future if more flexibility is needed.
 
 
 
-## Fixes
+## ComputePipeline
 
-### Infinite `barplot`
+### Nested ComputeGraphs [#5482](https://github.com/MakieOrg/Makie.jl/pull/5482), [#5620](https://github.com/MakieOrg/Makie.jl/pull/5620)
 
-Bars can now start at `-Inf`.
-This fixes issues with log barplots and histograms, where bars starting at `log(0) = -Inf` would previously fail to render.
+Compute graphs now support (virtual) nesting.
+Nested nodes can be to an existing graph by defining nesting paths:
 
 ```julia
-f = Figure(size = (800, 400))
-ys = 2 .+ sin.(1:6)
-barplot(f[1, 1], 1:6, ys, fillto = -Inf)
+# no-eval
+graph = ComputeGraph()
 
-xs = [1, 2, 3, 1, 2, 3]
-groups = [1, 1, 1, 2, 2, 2]
-barplot(f[1, 2], xs, ys, stack = groups, color = groups, axis = (yscale = log10,))
-
-hist(f[1, 3], sin.(1:100), axis = (yscale = log10,))
-f
+add_input!(graph, :outer, :inner1, 1)
+add_input!(graph, (:outer, :inner2), 2)
+add_input!(graph.outer, :inner3, 3) # requires graph.outer to be accessible
 ```
 
-### Legend Visibility Toggles
-
-0.22.5 added functionality for toggling visibility of plots by clicking on their legend entries.
-This broke in 0.24 for most recipe plots due to stricter updating requirements of compute graphs.
-The problem was fixed in 0.25 by restructuring the related code.
-
-If you implemented your own `LegendElement` type and added `plots` for this functionality you can now remove them again.
-The plots are now tracked by `LegendEntry` instead, which Makie manages.
-
-### ComputeGraph Concurrency
-
-Makie does not use multiple threads or processes, but GLMakie and WGLMakie do run an asynchronous renderloop and have asynchronous (keyboard, mouse, etc.) events.
-Updates and access to compute graphs can therefore happen asynchronously regardless of user code.
-To prevent issues we had previously set up a `ReentrantLock` per compute graph which gets locked when updating and resolving nodes.
-This is not enough for connected compute graphs.
-To keep things short, it was possible to start an update in a parent graph before a resolve in a child graph completed which would result in nodes not being marked as "resolved" when they should not be.
-This would then cause the nodes to be outdated until another update marks them.
-
-To fix the issue we have made the graph lock global for now.
-This means that compute graphs are forced to update and resolve in a serially, even if the graphs are completely independent.
-We have also added a lock to `ComputePipeline.mark_dity!()` to make it safe to call.
-
-It should also be noted that resolving or updating nodes from within an edge callback is undefined behavior.
-Depending on how nodes are connected and how we handle simultaneous access, graph operations may cause state corruption (like above), deadlocks or errors.
-So don't do this:
+These nodes can be accessed with:
 
 ```julia
-map!(graph1, inputs, outputs) do args...
-    graph2.a[]
-    graph3.b = ...
+# no-eval
+graph.outer.inner1
+graph[:outer][:inner1]
+graph.outer[:inner1]
+graph[Symbol("outer.inner1")]
+```
+
+The nested graph `graph.outer` can also be accessed.
+This will create a temporary `ComputeGraphView`, encapsulating the nodes that are created under `:outer`.
+Note that you can also create a view manually with `ComputeGraphView(graph, :outer)`.
+If the `:outer` layer does not exist yet, the view will create it.
+
+To use nested nodes in computations you can address them as mentioned above.
+You can also address them with tuples, or create a computation relative to a nesting layer:
+
+```julia
+# no-eval
+# grabs nested nodes and creates graph.outer.output
+map!(graph, [graph.outer.inner1, (:outer, :inner2)], (:outer, :output))
+
+# Symbol/Tuple paths relative to graph.outer. graph.other acts as absolute path
+map!(graph.outer, [:inner1, graph.other], :output)
+```
+
+### Branching Evaluation [#5749](https://github.com/MakieOrg/Makie.jl/pull/5749)
+
+With Observables you can evaluate one of a number of inputs based on a condition:
+
+```julia
+# no-eval
+obs = map(selection_obs) do selection
+    if selection == ...
+        return input1[]
+    elseif ...
+        ...
+    end
 end
 ```
 
-Instead, connect the nodes directly with inputs and outputs.
-If that is not possible, you should rely on the Observable infrastructure:
+To make this possible with computations we added the `select!` function.
+It comes in two flavors, an `ifelse`-like version picking one of two choices based on a bool node, and a indexing version which picks one of many choices based on an index node.
 
 ```julia
-on(graph1.x) do x
-    graph3.b = x
-end
+# no-eval
+select!(graph, condition, true_choice, false_choice, output)
+# completely equivalent to:
+# map!(ifelse, graph, [condition, true_choice, false_choice], output)
+
+select!(graph, index_node, options, output)
+# faster version of:
+# map!((i, args...) -> args[i], [index_node, options...], output)
 ```
 
-### ComputeGraph Additions
+Note that resolving a node within a computation, i.e. calling `graph.x[]` within a `map!/register_computation!` callback can lead to state corruption.
+As a result values may not travel down correctly when resolving dependent nodes and updating inputs may not mark nodes as outdated.
 
-#### Update Controls
+### Modification tools [#5852](https://github.com/MakieOrg/Makie.jl/pull/5852)
+
+We added more tools for modifying compute graphs:
+
+- `add_node!(graph, key[, value])` creates a dummy node that can be used as an input for computations before it has a parent computation. Note that it either needs a `value` or a parent computation to be resolvable.
+- `disconnect!(graph)` disconnects the compute graph from all other graphs. This may leave behind dummy nodes.
+- `set_type!(graph, key, type)` initializes the type of a node. (Or overwrites it with `force = true`.) This can be useful to avoid the default type-pinning compute pipeline does.
+- `modify_edge!(edge[; inputs, outputs, callback, ...])` replaces the inputs, outputs or the callback of an existing edge depending on the given keyword arguments. Note that it is possible to create loops with this which will break the compute graph. You can use `is_child_of(child, parent)` to check whether a change would create a loop.
+- `replace_output!(edge, replacements...)` replaces outputs of an edge using `old => new` name pairs. This errors if a loop would be created by the replacements.
+- `push_input!(edge, node)` adds a node to the inputs of an edge. This errors if a loop would be created.
+- `delete_input!(edge, node)` removes the specified node from the inputs of an edge.
+- `delete_output!(edge, node)` removes the specified node from the outputs of an edge.
+- `delete!(edge)` removes an edge. Any previous edge output will becomes a dummy node as a result.
+- `move!(graph, node)` moves the given node to the given compute graph.
+
+### (BREAKING) Controlling Update Propagation [#5754](https://github.com/MakieOrg/Makie.jl/pull/5754) [#5546](https://github.com/MakieOrg/Makie.jl/pull/5546)
+
+Before 0.25 you could return `nothing` to mark outputs of a computation as unchanged.
+This has been replaced by `skip_update` to free up `nothing` as a valid output.
 
 We added the `ExplicitUpdate(value, rule)` wrapper as a way for edge callbacks to control the propagation of their outputs.
 
@@ -555,57 +658,145 @@ end
 
 Note that the `ExplicitUpdate` wrapper does not get removed automatically to allow dependents to propagate forced updates further.
 You can use `unwrap_explicit_update` to remove the wrapper or just access `wrapped.data`.
-ComputeGraph inputs now also have a `force_update` field that can be set to `true` directly, with `ComputePipeline.enabke_forced_updates!(input)` or with `add_input!(..., force_update = true)`.
+ComputeGraph `Input`s now also have a `force_update` field that can be set to `true` directly, with `ComputePipeline.enabke_forced_updates!(input)` or with `add_input!(..., force_update = true)`.
 
-#### Observables
+### Minor Changes
 
-ComputePipeline.jl includes methods for `on`, `onany`, `map`, `map!` and `connect!` for easy interoperability with Observables.jl.
-The methods for `onany`, `map` and `map!` previously required the first input to be a compute graph node.
-Now there are additional methods so that interoperability works if any of the first 10 inputs is a compute node.
+- `onany`, `map!` and `map` now allow up to 10 Observables before the first compute node. This should fix some issues with mixing Observables and compute nodes in those functions.
+- Fixed some concurrency issues where multiple tasks could act on connected graphs, potentially overwriting each others state. This could cause updates/resolution to be delayed or lost.
 
-#### `ComputePipeline.set_type!()`
+## Rendering
 
-We added `set_type!(node, Type)` as a way to initialize the value type of a compute graph node.
-This is an alternative to wrapping the output of an edge callback in a `Ref{Type}(value)`.
+Note that these changes are still somewhat experimental/WIP.
+There might be more changes to render order in Makie 0.26 and the RenderGraph architecture may eventually merge with Mantle.jl.
+
+### Render Order [#5708](https://github.com/MakieOrg/Makie.jl/pull/5708)
+
+With the 0.25 release we reviewed our rendering code and pushed for more consistency across backends.
+Many of these changes fix subtle differences that may not be noticeable unless you directly interact with scenes.
+The rendering order can now be described with some simple pseudocode:
 
 ```julia
-map!(x -> Ref{Any}(x), graph, :input, :output)
-
-# Alternatively:
-map!(identity, graph, :input, :output)
-ComputePipeline.set_type!(graph.output, Any)
+# no-eval
+function draw(scene::Scene)
+    if scene.clear
+        draw_rect(scene.viewport[], scene.backgroundcolor[])
+    end
+    for plot in sort(scene.plots, by = depth, reverse = true)
+        draw(plot)
+    end
+    for child in scene.children
+        draw(child)
+    end
+    return
+end
 ```
 
-## Render Pipeline (GLMakie)
+Rendering starts from the root of the scene tree.
+If a scene has `clear = true` it will wipe the content in its viewport and replace it with its background color.
+Then it will draw the plots contained in the scene, going back to front.
+And finally it will recursively draw each of its child scenes.
 
-[#4689](https://github.com/MakieOrg/Makie.jl/pull/4689)
+Some notable changes:
+- Plots now sort locally within a scene, rather than globally. As a result `translate!()` can no longer move a plot of one scene above a plot of a later drawn scene.
+- `clear = true` now actually clears a region of the screen.
+- Plots now have a `zorder_shift` attribute which affects plot sorting in backends. In W/GLMakie this can be used to treat some transparency related artifacts.
+- Scenes now have a `zindex` by which they are sorted in `parent_scene.children`. This can be used to keep a scene on above or below other scenes.
 
-The render pipeline is a largely internal change for GLMakie.
-It abstracts the steps taken to render a figure/scene, controlling the order plots are rendered in and what post processing is done.
-As a user you can set the render pipeline by passing it via the `render_pipeline` keyword in `display()` or `GLMakie.Screen()`.
-Though unless you want to experiment with it yourself, you have no reason to do so yet.
-The `GLMakie.Screen` settings that used to control the hard-coded render pipeline, i.e. `ssao`, `fxaa` and `oit`, can still be passed the same way they used to.
 
-So what's the point of this?
-When we added screen-space ambient occlusion (SSAO) about 5 years ago, some users could no longer use GLMakie due to the increased vram demand it came with.
-This was hastily fixed by essentially adding `if should_use_ssao; run_ssao()` to the render pipeline as well as the post processor initialization.
-The same kind of branches also existed for order independent transparency (OIT) and FXAA.
-With that the pipeline had a fixed order, which may be suboptimal for some configurations.
-It also had 2^N (N steps) configurations with no indication of which made sense and which didn't.
-Furthermore each step should reuse buffers (vram) when possible, which meant that initialization would be looking for hard-coded buffer names created by another step.
-In short, the system was very inflexible.
+### RenderGraph (GLMakie) [#4689](https://github.com/MakieOrg/Makie.jl/pull/4689)
 
-The new system fixes these issues.
-Instead of enabling/disabling parts of the pipeline, the whole pipeline can now be replaced, and buffer reuse is done automatically.
-With that we can now write different pipelines for different purposes, rather than having a generalist pipeline that's usable for everything by everyone.
-We can now add more post-processors without worrying about reusing buffers from other post-processors or worrying about how they would fit into the generalist pipeline.
-We can also create pipelines where established steps like rendering work differently, such as a pipeline that relies on higher quality MSAA instead of FXAA.
+The render graph is a largely internal change for GLMakie.
+It abstracts the steps taken to render a figure/scene, i.e. scene clearing, plot rendering and running post processing steps.
+The main goal is to make rendering more malleable, so that we can add more (potentially expensive) post processing steps that are not on by default and can be enabled and combined by users at will, without a combinatorial explosion in complexity.
 
-## Non-Breaking Changes
+The render graph is split up into two parts.
+One deals with "global" screen rendering steps which run once per frame and affect the whole screen.
+The other deals with rendering a scene, is defined and runs per scene.
 
-### Axis Hints
+#### Screen Render Graph
 
-[#5375](https://github.com/MakieOrg/Makie.jl/pull/5375)
+The default screen render graph is
+
+```julia
+using Makie
+Makie.default_screen_render_graph() # fxaa = false to exclude fxaa
+```
+
+The `RenderStage` represents some code that runs in GLMakie, typically on the GPU.
+The code is implemented in the backend and matched by name.
+The inputs and outputs define what a `RenderStage` reads from and writes to.
+They are represented by textures in GLMakie, whose formats are derived from the `RenderGraph`.
+The stages here represent:
+- `ScreenClear`: Prepares the frame for a new render, mainly by wiping color data from the last frame
+- `SceneProxy`: Acts as a stand-in for a scene `RenderGraph`. The inputs and output define which textures the screen render graph will share with scene render graphs. This is also represented by an iteration through scenes in the backend.
+- `FXAA1` and `FXAA2`: Two steps that apply FXAA (anti-aliasing)
+- `Display`: The final steps that copies the render to the display buffer
+
+The screen render graph can set in `display(fig, screen_render_graph = ...)` or `GLMakie.activate!(screen_render_graph = ...)`.
+
+#### Scene Render Graph
+
+The default scene render graph is
+
+```julia
+using Makie
+Makie.default_render_graph() # ssao, oit can be enabled/disabled
+```
+
+It contains:
+- `InputStage` and `OutputStage`: The counterparts to the `SceneProxy`. They define which inputs and outputs the scene render graph subscribes to. These must name-match the inputs and output of the `SceneProxy`. Not all inputs and outputs need to be used.
+- `ZSort`: A CPU stage that sorts renderobjects (plots) associated with the current scene.
+- `SceneClear`: Prepares the scene for rendering by clearing the depth buffer and potentially the color buffer.
+- `Render`, `OIT Render`: Renders renderobjects (plots) that fit some filter conditions. (In this case plots are filtered based on `plot.transparency`)
+- `OIT`: Resolves Order Independent Transparency. With the given connectivity, this only reads plots rendered by `OIT Render`.
+
+The scene graph is saved in `scene.render_graph`.
+It can be set through the global theme, e.g. `with_theme(render_graph = ...) do ... end` or by being passed to a `Scene(..., render_graph = ...)`.
+
+Note that some settings related to post processing steps have moved into this render graph.
+Specifically `scene.ssao::SSAO` has moved into `RenderStage(SSAO1)` and `RenderStage(SSAO2)`.
+These are included with `Makie.default_render_graph(ssao = true)`.
+The settings are saved in `stage.attributes`, where they can be changed.
+The stages are reachable through `graph[:SSAO1]` or `graph.stages[index_of_stage]`.
+
+## Smaller Fixes and Changes
+
+### Infinite `barplot` [#5412](https://github.com/MakieOrg/Makie.jl/pull/5412)
+
+Bars can now start at `-Inf`, i.e. extend infinitely.
+This aims to improve log barplots, which previously had some cut-off point.
+
+```julia
+f = Figure(size = (800, 400))
+ys = 2 .+ sin.(1:6)
+barplot(f[1, 1], 1:6, ys, fillto = -Inf)
+
+xs = [1, 2, 3, 1, 2, 3]
+groups = [1, 1, 1, 2, 2, 2]
+barplot(f[1, 2], xs, ys, stack = groups, color = groups, axis = (yscale = log10,))
+
+hist(f[1, 3], sin.(1:100), axis = (yscale = log10,))
+f
+```
+
+### Legend Visibility Toggles [#5209](https://github.com/MakieOrg/Makie.jl/pull/5209)
+
+0.22.5 added functionality for toggling visibility of plots by clicking on their legend entries.
+This broke in 0.24 for most recipe plots due to stricter updating requirements of compute graphs.
+The problem was fixed in 0.25 by restructuring the related code.
+
+If you implemented your own `LegendElement` type and added `plots` for this functionality you can now remove them again.
+The plots are now tracked by `LegendEntry` instead, which Makie manages.
+
+### Reactive Legends [#5672](https://github.com/MakieOrg/Makie.jl/pull/5672)
+
+`Legend(..., axis)` now reacts to plots being added to or removed from the attached axis.
+
+
+## Pre 0.25 Changes
+
+### Axis Hints [#5375](https://github.com/MakieOrg/Makie.jl/pull/5375)
 
 We added a new interface function which provides default attributes to an axis, based on a plot.
 It is used when the plot automatically generates an axis, i.e. with non-mutating calls like `scatter(...)`.
