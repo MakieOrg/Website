@@ -1,0 +1,1203 @@
+<!doctype html>
+<html data-jscall-id="1"><head data-jscall-id="2"><script src="../../bonito/js/Bonito.bundled7919512299027874894.js" type="module"></script><meta name="viewport" content="width=device-width, initial-scale=1.0" data-jscall-id="3" /><meta charset="utf-8" data-jscall-id="4" /><link href="../../bonito/png/icon_transparent1037186205570625945.png" data-jscall-id="5" rel="icon" type="image/png" /><style>.style_2 {
+  list-style-type: disc;
+}
+</style><style>:root {
+  --brand: #3B5BDB;
+  --background-color: #3B5BDB;
+  --primary-dark: #2F4AC0;
+  --shadow-lg: 0 12px 32px -8px rgba(15, 23, 42, 0.15);
+  --text-heading: #0F172A;
+  --gray-light: #F1F5F9;
+  --text-muted: #64748B;
+  --surface: #F8FAFC;
+  --background-color-highlight: rgba(255, 255, 255, 0.2);
+  --border: #E2E8F0;
+  --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.10);
+  --brand-light: #EEF2FF;
+  --text-color: #334155;
+  --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+  --brand-dark: #2F4AC0;
+}
+@font-face {
+  src: url(data:font/woff;charset=utf-8;base64,d09GRgABAAAAAAZwABAAAAAACFQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABEU0lHAAAGaAAAAAgAAAAIAAAAAUdTVUIAAAZcAAAACgAAAAoAAQAAT1MvMgAAAyQAAABJAAAAYFYEU3RjbWFwAAADcAAAAEUAAACAAJThvmN2dCAAAATkAAAABAAAAAQAAAAAZnBnbQAAA7gAAACyAAABCUM+8IhnYXNwAAAGTAAAABAAAAAQABoAI2dseWYAAAFsAAABPAAAAZwcEq9taGVhZAAAAsgAAAA0AAAANgh4a91oaGVhAAADCAAAABoAAAAkCA8DRGhtdHgAAAL8AAAADAAAAAwGAACfbG9jYQAAAsAAAAAIAAAACABiATBtYXhwAAACqAAAABgAAAAgAA8ASm5hbWUAAAToAAABQgAAAlXu73sOcG9zdAAABiwAAAAeAAAAME3QpOBwcmVwAAAEbAAAAHYAAAB/aFGpk3jaTY6xa8JAGMW/O62BDi0tJLYQincXEypYIiGJjSgHniQ6umTsUEyLm5BV6NDBP8Tpts6F0v+k/0an2i+itHDw3v2+9+DBKTzsJNnWJNTgHEy4BgG3EMI9DCEDOGEXzDADU5hBKMIgNPZqoD3SilVaXZCER3/I7AtxEJLtzzuZfI+VVkprxTlXShWKb3TBecG11rwoNlmmn1P2WYcJczl32etSpKnziC7lQyWe1smVPy/Lt7Kc+0vWY/gAgIIEqAN9we0pwKXreiMasxvabDQMM4riO+qxM2ogwDGOZTXxwxDiycQIcoYFBLj5K3EIaSctAq2kTYiw+ymhce7vwM9jSqO8JyVd5RH9gyTt2+J/yUmYlIR0s04n6+7Vm1ozezUeLEaUjhaDSuXHwVRgvLJn1tQ7xiuVv/ocTRF42mNgZGBgYGbwZOBiAAFGJBIMAAizAFoAAABiAGIAznjaY2BkYGAA4in8zwXi+W2+MjCzMIDApSwvXzC97Z4Ig8N/BxYGZgcgl52BCSQKAA3jCV8CAABfAAAAAAQAAEB42mNgZGBg4f3vACQZQABIMjKgAmYAKEgBXgAAeNpjYGY6wTiBgZWBg2kmUxoDA4MPhGZMYzBi1AHygVLYQUCaawqDA4PChxhmh/8ODDEsvAwHgMKMIDnGL0x7gJQCAwMAJd4MFwAAAHjaY2BgYGaA4DAGRgYQkAHyGMF8NgYrIM3JIAGVYYDT+AEjAwuDFpBmA9KMDEwMCh9i/v8H8sH0/4dQc1iAmAkALaUKLgAAAHjaTY9LDsIgEIbtgqHUPpDi3gPoBVyRTmTddOmqTXThEXqrob2gQ1FjwpDvfwCBdmdXC5AVKFu3e5MfNFJ29KTQT48Ob9/lqYwOGZxeUelN2U2R6+cArgtCJpauW7UQBqnFkUsjAY/kOU1cP+DAgvxwn1chZDwUbd6CFimGXwzwF6tPbFIcjEl+vvmM/byA48e6tWrKArm4ZJlCbdsrxksL1AwWn/yBSJKpYbq8AXaaTb8AAHja28jAwOC00ZrBeQNDQOWO//sdBBgYGRiYWYAEELEwMTE4uzo5Zzo5b2BxdnFOcALxNjA6b2ByTswC8jYwg0VlNuoCTWAMqNzMzsoK1rEhNqByEyerg5PMJlYuVueETKcd/89uBpnpvIEVomeHLoMsAAe1Id4AAAAAAAB42oWQT07CQBTGv0JBhagk7HQzKxca2sJCE1hDt4QF+9JOS0nbaaYDCQfwCJ7Au3AHj+LO13FMmm6cl7785vven0kBjHCBhfpYuNa5Ph1c0e2Xu3jEvWG7UdPDLZ4N92nOm+EBXuAbHmIMSRMs+4aUEd4Nd3CHD8NdvOLTsA2GL8M9PODbcL+hD7C1xoaHeLJSEao0FEW14ckxC+TU8TxvsY6X0eLPmRhry2WVioLpkrbp84LLQPGI7c6sOiUzpWIWS5GzlSgsw/X/dwKZQOG0YflrdckPAqGnDyTFq8HBF5DT0i4BxS0TgWhD7wt5qohYwB7XDYBUbkFjWCzHzjCdzn9gsNdc71IHyKxXjEuy9HZMfW+v8uy9DkxtMLF1oIWaNZK5tbss1ZrCjQAwlzoDlfZ+aDMubK0fVvG7ktRs1OMjX2sDc+pdw4kxRZb2etBu30X/xus+HjhFXmTgld2M+LaNQE29K2NGGvYXZCpXtsVXQ5ay15EL8tltv8AMq28ckAAAB42mNgYGBmgGAZBkYgHILiMgvTBQSQmA8CWxT4l1nEdlQAAw==) format('woff');
+  font-family: octicons-link;
+}
+*, ::before, ::after {
+  border-width: 0;
+  border-style: solid;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-size: 1rem;
+  background-color: rgb(255, 255, 255);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color: #334155;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 0;
+  line-height: 1.6;
+  width: 100%;
+}
+img, video {
+  height: auto;
+  max-width: 100%;
+}
+img, svg, video, canvas, audio, iframe, embed, object {
+  display: block;
+  vertical-align: middle;
+}
+a {
+  text-decoration: none;
+  color: #3B5BDB;
+}
+p {
+  margin: 0 0 0.75rem 0;
+}
+.markdown-body {
+  padding: 20px;
+  color: var(--text-color);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  margin: 20px;
+  line-height: 1.6;
+}
+li p {
+  display: inline;
+}
+pre {
+  padding: 0;
+  margin: 0;
+}
+div.blog_entry {
+  display: flex;
+  padding: 1rem;
+  gap: 0.375rem;
+  flex-direction: column;
+}
+div.blog_entry h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin: 0;
+  line-height: 1.4;
+}
+div.blog_entry h4 {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #334155;
+  margin: 0;
+  line-height: 1.5;
+}
+div.blog_entry p {
+  margin: 0;
+}
+div.blog_entry img, div.blog_entry video {
+  width: 100%;
+  border-radius: 0.5rem;
+  margin: 0.25rem 0;
+}
+div.blog_entry .date, .post-date {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: #64748B;
+  line-height: 1.5;
+}
+a.blog_card:hover h3 {
+  color: #3B5BDB;
+}
+.admonition {
+  padding: 16px 20px;
+  box-shadow: var(--shadow-sm);
+  border-left: 4px solid;
+  border-radius: 8px;
+  line-height: 1.5;
+  margin: 16px 0;
+}
+.admonition.warning {
+  background-color: #fff8e1;
+  border-left-color: #ff9800;
+  color: #e65100;
+}
+.admonition .title {
+  align-items: center;
+  display: flex;
+  font-size: 1.1em;
+  font-weight: 600;
+  color: #e65100;
+  margin: 0 0 8px 0;
+}
+.admonition .title::before {
+  content: '⚠️';
+  font-size: 1.2em;
+  margin-right: 8px;
+}
+.admonition p:not(.title) {
+  color: #bf360c;
+  margin: 0;
+}
+.admonition.info {
+  background-color: #e3f2fd;
+  border-left-color: #2196f3;
+  color: #0d47a1;
+}
+.makie-blue {
+  background-color: #8398a7;
+}
+.text {
+  font-size: 20px;
+  white-space: nowrap;
+  color: rgb(48, 48, 48);
+  position: absolute;
+  overflow: hidden;
+}
+.flex {
+  display: flex;
+}
+.grid {
+  display: grid;
+}
+.block {
+  display: block;
+}
+.inline-block {
+  display: inline-block;
+}
+.flex-row {
+  flex-direction: row;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-row-reverse {
+  flex-direction: row-reverse;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.justify-center {
+  justify-content: center;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.gap-1 {
+  gap: 0.25rem;
+}
+.gap-2 {
+  gap: 0.5rem;
+}
+.gap-3 {
+  gap: 0.75rem;
+}
+.gap-4 {
+  gap: 1rem;
+}
+.gap-5 {
+  gap: 1.25rem;
+}
+.gap-6 {
+  gap: 1.5rem;
+}
+.gap-8 {
+  gap: 2rem;
+}
+.gap-10 {
+  gap: 2.5rem;
+}
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.p-1 {
+  padding: 0.25rem;
+}
+.p-2 {
+  padding: 0.5rem;
+}
+.p-3 {
+  padding: 0.75rem;
+}
+.p-4 {
+  padding: 1rem;
+}
+.p-6 {
+  padding: 1.5rem;
+}
+.p-8 {
+  padding: 2rem;
+}
+.p-10 {
+  padding: 2.5rem;
+}
+.px-2 {
+  padding-right: 0.5rem;
+  padding-left: 0.5rem;
+}
+.px-3 {
+  padding-right: 0.75rem;
+  padding-left: 0.75rem;
+}
+.px-4 {
+  padding-right: 1rem;
+  padding-left: 1rem;
+}
+.px-5 {
+  padding-right: 1.25rem;
+  padding-left: 1.25rem;
+}
+.px-6 {
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+.py-1 {
+  padding-bottom: 0.25rem;
+  padding-top: 0.25rem;
+}
+.py-2 {
+  padding-bottom: 0.5rem;
+  padding-top: 0.5rem;
+}
+.py-3 {
+  padding-bottom: 0.75rem;
+  padding-top: 0.75rem;
+}
+.py-4 {
+  padding-bottom: 1rem;
+  padding-top: 1rem;
+}
+.py-6 {
+  padding-bottom: 1.5rem;
+  padding-top: 1.5rem;
+}
+.py-8 {
+  padding-bottom: 2rem;
+  padding-top: 2rem;
+}
+.m-0 {
+  margin: 0;
+}
+.m-1 {
+  margin: 0.25rem;
+}
+.m-2 {
+  margin: 0.5rem;
+}
+.m-4 {
+  margin: 1rem;
+}
+.-m-2 {
+  margin: -0.5rem;
+}
+.-m-4 {
+  margin: -1rem;
+}
+.-m-8 {
+  margin: -2rem;
+}
+.mx-auto {
+  margin-right: auto;
+  margin-left: auto;
+}
+.my-1 {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+.my-3 {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.my-4 {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+.my-6 {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.my-10 {
+  margin-top: 2.5rem;
+  margin-bottom: 2.5rem;
+}
+.my-14 {
+  margin-top: 3.5rem;
+  margin-bottom: 3.5rem;
+}
+.mt-1 {
+  margin-top: 0.25rem;
+}
+.mt-2 {
+  margin-top: 0.5rem;
+}
+.mt-4 {
+  margin-top: 1rem;
+}
+.mt-14 {
+  margin-top: 3.5rem;
+}
+.mb-10 {
+  margin-bottom: 2.5rem;
+}
+.w-full {
+  width: 100%;
+}
+.w-8 {
+  width: 2rem;
+}
+.w-10 {
+  width: 2.5rem;
+}
+.w-1\/2 {
+  width: 50%;
+}
+.w-1\/3 {
+  width: 33.333333%;
+}
+.w-1\/5 {
+  width: 20%;
+}
+.w-2\/5 {
+  width: 40%;
+}
+.w-3\/5 {
+  width: 60%;
+}
+.w-96 {
+  width: 24rem;
+}
+.object-cover {
+  object-fit: cover;
+}
+.object-contain {
+  object-fit: contain;
+}
+.max-w-prose {
+  max-width: 65ch;
+}
+.max-w-xl {
+  max-width: 36rem;
+}
+.max-w-2xl {
+  max-width: 42rem;
+}
+.max-w-5xl {
+  max-width: 64rem;
+}
+.max-w-6xl {
+  max-width: 72rem;
+}
+.max-w-full {
+  max-width: 100%;
+}
+.basis-2\/5 {
+  flex-basis: 40%;
+}
+.basis-3\/5 {
+  flex-basis: 60%;
+}
+.grow {
+  flex-grow: 1;
+}
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+.flex-1 {
+  flex: 1 1 0%;
+}
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+.text-base {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 1.25;
+}
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 1.15;
+}
+.font-semibold {
+  font-weight: 600;
+}
+.font-bold {
+  font-weight: 700;
+}
+.font-black {
+  font-weight: 900;
+}
+.tracking-tight {
+  letter-spacing: -0.02em;
+}
+.text-left {
+  text-align: left;
+}
+.text-center {
+  text-align: center;
+}
+.text-justify {
+  text-align: justify;
+}
+.text-white {
+  color: #FFFFFF;
+}
+.text-black {
+  color: #0F172A;
+}
+.text-blue-600 {
+  color: #3B5BDB;
+}
+.text-purple-600 {
+  color: #3B5BDB;
+}
+.text-gray-500 {
+  color: #64748B;
+}
+.text-gray-600 {
+  color: #475569;
+}
+.visited\:text-purple-600:visited {
+  color: #3B5BDB;
+}
+.italic {
+  font-style: italic;
+}
+.list-disc {
+  list-style-type: disc;
+}
+.list-inside {
+  list-style-position: inside;
+}
+.list-disc li + li {
+  margin-top: 0.375rem;
+}
+.bg-white {
+  background-color: #FFFFFF;
+}
+.bg-gray-50 {
+  background-color: #F8FAFC;
+}
+.bg-gray-100 {
+  background-color: #F1F5F9;
+}
+.bg-gray-200 {
+  background-color: #E2E8F0;
+}
+.rounded-md {
+  border-radius: 0.5rem;
+}
+.rounded-lg {
+  border-radius: 0.625rem;
+}
+.rounded-xl {
+  border-radius: 0.875rem;
+}
+.rounded-full {
+  border-radius: 9999px;
+}
+.border {
+  border-color: #E2E8F0;
+  border-width: 1px;
+}
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+.shadow {
+  box-shadow: var(--shadow-md);
+}
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.hover\:opacity-50:hover {
+  opacity: 0.5;
+  transition: opacity 0.2s ease-in-out;
+}
+.hover\:bg-gray-300:hover {
+  background-color: #CBD5E1;
+  transition: background-color 0.2s ease-in-out;
+}
+.hover\:underline:hover {
+  text-decoration: underline;
+}
+.logo-img {
+  filter: grayscale(1);
+  opacity: 0.65;
+  transition: filter 0.2s ease-in-out, opacity 0.2s ease-in-out;
+}
+.logo-img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+.quote-card {
+  transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+.quote-card:hover {
+  border-color: #3B5BDB;
+  box-shadow: var(--shadow-sm);
+}
+.navbar {
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 0.9375rem;
+  backdrop-filter: blur(10px);
+  background-color: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid var(--border);
+  font-weight: 500;
+  top: 0;
+  position: sticky;
+  z-index: 50;
+}
+.navbar a {
+  display: inline-block;
+  text-decoration: none;
+  color: #334155;
+  transition: color 0.15s ease-in-out;
+}
+.navbar a:hover {
+  color: #3B5BDB;
+}
+.navbar-highlight {
+  font-weight: 600;
+  color: #3B5BDB !important;
+}
+.nav-desktop {
+  display: none;
+}
+@media (min-width: 768px) {
+  .nav-desktop {
+    display: flex;
+  }
+  .md\:gap-10 {
+    gap: 2.5rem;
+  }
+  .md\:px-4 {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+  .md\:basis-2\/5 {
+    flex-basis: 40%;
+  }
+  .md\:basis-3\/5 {
+    flex-basis: 60%;
+  }
+  .nav-mobile {
+    display: none;
+  }
+  .md\:grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .md\:-m-4 {
+    margin: -1rem;
+  }
+  .md\:p-4 {
+    padding: 1rem;
+  }
+}
+.nav-mobile {
+  position: relative;
+}
+.nav-mobile summary {
+  font-size: 1.375rem;
+  list-style: none;
+  padding: 0.375rem 0.625rem;
+  color: #0F172A;
+  border-radius: 0.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.nav-mobile summary::-webkit-details-marker {
+  display: none;
+}
+.nav-mobile summary:hover {
+  background-color: #F1F5F9;
+}
+.nav-menu {
+  min-width: 11rem;
+  z-index: 60;
+  display: flex;
+  padding: 0.375rem;
+  box-shadow: var(--shadow-lg);
+  position: absolute;
+  border-radius: 0.75rem;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  background-color: #FFFFFF;
+  right: 0;
+  top: calc(100% + 0.5rem);
+}
+.nav-menu a {
+  padding: 0.5rem 0.75rem;
+  color: #334155;
+  border-radius: 0.5rem;
+}
+.nav-menu a:hover {
+  background-color: #F1F5F9;
+  color: #3B5BDB;
+}
+.card {
+  border: 1px solid var(--border);
+  background-color: #FFFFFF;
+  box-shadow: var(--shadow-sm);
+  border-radius: 0.875rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.btn {
+  display: inline-block;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 0.625rem 1.25rem;
+  border-radius: 0.625rem;
+  line-height: 1.4;
+  transition: all 0.15s ease-in-out;
+  cursor: pointer;
+}
+.btn-primary {
+  background-color: #3B5BDB;
+  box-shadow: var(--shadow-sm);
+  color: #FFFFFF !important;
+}
+.btn-primary:hover {
+  background-color: #2F4AC0;
+}
+.btn-outline {
+  border: 1px solid var(--border);
+  background-color: #FFFFFF;
+  color: #0F172A !important;
+}
+.btn-outline:hover {
+  border-color: #3B5BDB;
+  color: #3B5BDB !important;
+}
+@media (min-width: 640px) {
+  .sm\:w-1\/3 {
+    width: 33.333333%;
+  }
+  .sm\:flex-row-reverse {
+    flex-direction: row-reverse;
+  }
+  .sm\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sm\:flex-row {
+    flex-direction: row;
+  }
+  .sm\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  div.blog_entry {
+    padding: 1.5rem;
+  }
+  .sm\:p-8 {
+    padding: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .lg\:text-sm {
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+  .lg\:text-base {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .lg\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .lg\:w-1\/5 {
+    width: 20%;
+  }
+  .lg\:p-8 {
+    padding: 2rem;
+  }
+  .lg\:w-1\/3 {
+    width: 33.333333%;
+  }
+  .lg\:-m-8 {
+    margin: -2rem;
+  }
+}
+.container {
+  position: relative;
+}
+.overlay {
+  left: 0;
+  visibility: hidden;
+  align-items: center;
+  bottom: 0;
+  display: flex;
+  height: 100%;
+  padding: 1rem;
+  position: absolute;
+  border-radius: 0.875rem;
+  justify-content: center;
+  background-color: #ffffff00;
+  right: 0;
+  width: 100%;
+  transition: color 0.3s ease-in, background-color 0.3s ease-in 0.3s;
+  overflow: hidden;
+  color: transparent;
+}
+.container:hover .overlay {
+  visibility: visible;
+  background-color: rgba(255, 255, 255, 0.95);
+  color: #334155;
+  transition: color 0.5s ease-in 0.3s, background-color 0.3s ease-in;
+}
+.image {
+  max-width: none;
+  max-height: none;
+}
+.container:hover .image {
+  filter: blur(4px);
+}
+</style><link href="../../bonito/css/markdown-mobile13898764559087962533.css" rel="stylesheet" type="text/css" /><link href="../../bonito/css/github.min8213811099958948332.css" rel="stylesheet" type="text/css" /></head><body data-jscall-id="6"><script type="module">Bonito.init_session("f1074436-01c6-4416-a659-392c52df81c5", Bonito.fetch_binary('../../bonito/bin/0e2241eda2413b85fecfe46635c164cb728a8b36-10244265103639656866.bin'), "root", false);
+</script><div class="navbar flex justify-center" data-jscall-id="7"><div class="flex max-w-6xl w-full px-4 py-2 items-center" data-jscall-id="8"><a href="../../" data-jscall-id="9"><div class="flex items-center gap-2" data-jscall-id="10"><img style="height: 1.75rem; width: auto; display: inline-block;" data-jscall-id="11" src="../../bonito/png/icon_transparent1037186205570625945.png" /><span class="font-bold text-lg text-black tracking-tight" data-jscall-id="12">Makie</span></div></a><div class="grow" data-jscall-id="13"></div><div class="nav-desktop items-center gap-1" data-jscall-id="14"><a class="cursor-pointer py-1 px-3" href="../../" data-jscall-id="15" target="">Home</a><a class="cursor-pointer py-1 px-3" href="../../team" data-jscall-id="16" target="">Maintainers</a><a class="cursor-pointer py-1 px-3" href="../../support" data-jscall-id="17" target="">Support</a><a class="cursor-pointer py-1 px-3" href="../../contact" data-jscall-id="18" target="">Contact</a><a class="cursor-pointer py-1 px-3 navbar-highlight" href="../../blog" data-jscall-id="19" target="">Blog</a><a class="cursor-pointer py-1 px-3" href="http://docs.makie.org" data-jscall-id="20" target="_blank">Docs</a><a class="cursor-pointer py-1 px-3" href="https://github.com/MakieOrg/Makie.jl" data-jscall-id="21" target="_blank">GitHub</a></div><details class="nav-mobile" data-jscall-id="22"><summary data-jscall-id="23">☰</summary><div class="nav-menu" data-jscall-id="24"><a class="cursor-pointer py-1 px-3" href="../../" data-jscall-id="15" target="">Home</a><a class="cursor-pointer py-1 px-3" href="../../team" data-jscall-id="16" target="">Maintainers</a><a class="cursor-pointer py-1 px-3" href="../../support" data-jscall-id="17" target="">Support</a><a class="cursor-pointer py-1 px-3" href="../../contact" data-jscall-id="18" target="">Contact</a><a class="cursor-pointer py-1 px-3 navbar-highlight" href="../../blog" data-jscall-id="19" target="">Blog</a><a class="cursor-pointer py-1 px-3" href="http://docs.makie.org" data-jscall-id="20" target="_blank">Docs</a><a class="cursor-pointer py-1 px-3" href="https://github.com/MakieOrg/Makie.jl" data-jscall-id="21" target="_blank">GitHub</a></div></details></div></div><div class="p-4 w-full" data-jscall-id="25"><div data-jscall-id="26"><div class="post-date" style="color: #666; margin-bottom: 1rem; text-align: center;" data-jscall-id="27">Wed, 30 Dec 2026</div><div data-jscall-id="28"><div class="markdown-body" data-jscall-id="29"><h1 id="Makie 0.25" data-jscall-id="30">Makie 0.25</h1><p data-jscall-id="31">The <a href="https://makie.org/website/blogposts/v0.24.0/" data-jscall-id="32">last release</a> replaced Observables with a compute graph inside of plots, and v0.25 does the same for blocks. It also adds the blocks that were missing to build whole applications, shows images the right way up, draws proper outlines on meshes and lets other packages take over how text is rendered.</p><p data-jscall-id="33">Most plotting code should continue to work. These are the changes you are most likely to notice:</p><ul class=" style_2" style="" data-jscall-id="34"><li data-jscall-id="35"><p data-jscall-id="36"><code data-jscall-id="37">image&#40;img&#41;</code> renders upright, so any <code data-jscall-id="38">rotr90</code> you added to get there has to go.</p></li><li data-jscall-id="39"><p data-jscall-id="40"><code data-jscall-id="41">record</code> and <code data-jscall-id="42">VideoStream</code> need <code data-jscall-id="43">FFMPEG_jll</code> in your environment.</p></li><li data-jscall-id="44"><p data-jscall-id="45"><code data-jscall-id="46">text</code> no longer accepts per-character attributes, use <code data-jscall-id="47">rich</code> text instead.</p></li><li data-jscall-id="48"><p data-jscall-id="49"><code data-jscall-id="50">merge</code> for <code data-jscall-id="51">Attributes</code> and <code data-jscall-id="52">Theme</code> now lets later arguments win, like it does for <code data-jscall-id="53">Dict</code>.</p></li><li data-jscall-id="54"><p data-jscall-id="55">Computations in recipes return <code data-jscall-id="56">skip_update</code> instead of <code data-jscall-id="57">nothing</code> to skip an update.</p></li></ul><h2 id="" data-jscall-id="58">Building GUIs with Makie <a href="https://github.com/MakieOrg/Makie.jl/pull/5702" data-jscall-id="59">#5702</a></h2><p data-jscall-id="60">Makie now has the blocks you need for larger applications: tabs, dialogs, tables, forms and scrolling lists. We developed them together with <a href="https://github.com/SimonDanisch/VideoEditor.jl" data-jscall-id="61">VideoEditor.jl</a>, a video editor whose complete interface is a Makie figure. Here it edits a clip rendered with <a href="https://makie.org/website/blogposts/raytracing/" data-jscall-id="62">RayMakie</a>:</p><p data-jscall-id="63"><video controls="true" data-jscall-id="64" autoplay="true"><source data-jscall-id="65" src="../../bonito/mp4/videoeditor8005693446135197945.mp4" type="video/mp4" /></video></p><p data-jscall-id="66">This also works for smaller tools, like this data explorer &#40;<a href="https://github.com/MakieOrg/Website/blob/main/src/blogposts/v0.25.0/sample-explorer.jl" data-jscall-id="67">source code</a>&#41;:</p><p data-jscall-id="68"><video controls="true" data-jscall-id="69" autoplay="true"><source data-jscall-id="70" src="../../bonito/mp4/sample-explorer2677562210102347933.mp4" type="video/mp4" /></video></p><h3 id="Toolbar, Automatic Legends and Colorbars" data-jscall-id="71">Toolbar, Automatic Legends and Colorbars</h3><p data-jscall-id="72">Every figure can now create its own legend and colorbar, and show a small toolbar:</p><pre data-jscall-id="73"><code class="language-julia" data-jscall-id="74">
+using GLMakie
+
+xs &#61; range&#40;0, 10, 60&#41;
+fig, ax, pl &#61; scatter&#40;
+    xs, sin.&#40;xs&#41; .&#43; 0.1 .* cos.&#40;17 .* xs&#41;, color &#61; xs, label &#61; &#34;samples&#34;,
+    figure &#61; &#40;gui &#61; true, legend &#61; true, colorbar &#61; &#40;label &#61; &#34;time&#34;,&#41;&#41;
+&#41;
+
+# the legend picks up plots that are added later
+lines&#33;&#40;ax, 0 .. 10, sin, color &#61; :gray50, label &#61; &#34;sin&#40;x&#41;&#34;&#41;
+hlines&#33;&#40;ax, &#91;-1, 1&#93;, color &#61; :tomato, linestyle &#61; :dash, label &#61; &#34;bounds&#34;&#41;</code></pre><p data-jscall-id="75"><video controls="true" data-jscall-id="76" autoplay="true"><source data-jscall-id="77" src="../../bonito/mp4/auto-gui13468226466320199651.mp4" type="video/mp4" /></video></p><ul class=" style_2" style="" data-jscall-id="78"><li data-jscall-id="79"><p data-jscall-id="80"><code data-jscall-id="81">gui &#61; true</code> adds a toolbar at the top of the figure to save it, copy it to the clipboard or reset the axis limits.</p></li><li data-jscall-id="82"><p data-jscall-id="83"><code data-jscall-id="84">legend &#61; true</code> creates a legend as soon as the axis contains a plot with a <code data-jscall-id="85">label</code>.</p></li><li data-jscall-id="86"><p data-jscall-id="87"><code data-jscall-id="88">colorbar &#61; true</code> creates a colorbar if the first plot in the axis has a colormap.</p></li></ul><p data-jscall-id="89">Instead of <code data-jscall-id="90">true</code> you can pass a named tuple with options for <code data-jscall-id="91">Legend</code> or <code data-jscall-id="92">Colorbar</code>. <code data-jscall-id="93">position</code> places them either on top of the axis with a symbol like <code data-jscall-id="94">:lt</code>, or in a cell of the layout like <code data-jscall-id="95">&#91;1, 2&#93;</code>.</p><p data-jscall-id="96">To get this for all your figures, add it to your theme:</p><pre data-jscall-id="97"><code class="language-julia" data-jscall-id="98">
+set_theme&#33;&#40;Figure &#61; &#40;gui &#61; true, legend &#61; true, colorbar &#61; true&#41;&#41;</code></pre><h3 id="New Blocks" data-jscall-id="99">New Blocks</h3><p data-jscall-id="100"><img alt="The new blocks" data-jscall-id="101" src="../../bonito/png/new-blocks429979680665723105.png" /></p><table data-jscall-id="102"><tr data-jscall-id="103"><th data-jscall-id="104" align="left">Block</th><th data-jscall-id="105" align="left">Description</th></tr><tr data-jscall-id="106"><td data-jscall-id="107" align="left"><a href="https://docs.makie.org/dev/reference/blocks/tabs" data-jscall-id="108"><code data-jscall-id="109">Tabs</code></a></td><td data-jscall-id="110" align="left">Switches between panels. Tabs can be added, removed and closed at runtime.</td></tr><tr data-jscall-id="111"><td data-jscall-id="112" align="left"><a href="https://docs.makie.org/dev/reference/blocks/scrollarea" data-jscall-id="113"><code data-jscall-id="114">ScrollArea</code></a></td><td data-jscall-id="115" align="left">Clips its content to a layout cell and scrolls when it doesn&#39;t fit.</td></tr><tr data-jscall-id="116"><td data-jscall-id="117" align="left"><a href="https://docs.makie.org/dev/reference/blocks/card" data-jscall-id="118"><code data-jscall-id="119">Card</code></a></td><td data-jscall-id="120" align="left">A titled panel that can be folded, hidden and selected.</td></tr><tr data-jscall-id="121"><td data-jscall-id="122" align="left"><a href="https://docs.makie.org/dev/reference/blocks/modal" data-jscall-id="123"><code data-jscall-id="124">Modal</code></a></td><td data-jscall-id="125" align="left">A dialog that dims the figure and blocks input to everything behind it.</td></tr><tr data-jscall-id="126"><td data-jscall-id="127" align="left"><a href="https://docs.makie.org/dev/reference/blocks/paramform" data-jscall-id="128"><code data-jscall-id="129">ParamForm</code></a></td><td data-jscall-id="130" align="left">Creates labelled input widgets from a named tuple and validates their values.</td></tr><tr data-jscall-id="131"><td data-jscall-id="132" align="left"><a href="https://docs.makie.org/dev/reference/blocks/table" data-jscall-id="133"><code data-jscall-id="134">Table</code></a></td><td data-jscall-id="135" align="left">Shows tabular data with sorting, scrolling, selection and click events.</td></tr><tr data-jscall-id="136"><td data-jscall-id="137" align="left"><a href="https://docs.makie.org/dev/reference/blocks/spinner" data-jscall-id="138"><code data-jscall-id="139">Spinner</code></a></td><td data-jscall-id="140" align="left">Indicates that something is still running.</td></tr></table><p data-jscall-id="141">You place content in <code data-jscall-id="142">Tabs</code>, <code data-jscall-id="143">ScrollArea</code>, <code data-jscall-id="144">Card</code> and <code data-jscall-id="145">Modal</code> by indexing, just like in a figure.</p><p data-jscall-id="146"><code data-jscall-id="147">ParamForm</code> is the quickest way from a set of parameters to a user interface. Default values and constraints pick the widgets, and all values are available in <code data-jscall-id="148">form.values</code>:</p><div class="markdown-body" data-jscall-id="149"><pre data-jscall-id="150"><code class="language-julia" data-jscall-id="151">using GLMakie
+GLMakie.activate&#33;&#40;px_per_unit &#61; 2&#41;
+
+fig &#61; Figure&#40;size &#61; &#40;800, 350&#41;&#41;
+ax &#61; Axis&#40;fig&#91;1, 1&#93;, limits &#61; &#40;0, 10, -3, 3&#41;&#41;
+card &#61; Card&#40;fig&#91;1, 2&#93;, title &#61; &#34;Wave&#34;, width &#61; 290, valign &#61; :top, tellheight &#61; false&#41;
+form &#61; ParamForm&#40;card&#91;1, 1&#93;, &#40;
+    amplitude &#61; &#40;2.0, Between&#40;0.0, 3.0&#41;&#41;,
+    frequency &#61; &#40;1.5, Between&#40;0.1, 5.0&#41;&#41;,
+    shape &#61; &#40;&#34;sine&#34;, OneOf&#40;&#91;&#34;sine&#34;, &#34;square&#34;&#93;&#41;&#41;,
+    markers &#61; &#40;true, nothing&#41;,
+&#41;&#41;
+
+xs &#61; range&#40;0, 10, 200&#41;
+ys &#61; map&#40;form.values&#41; do &#40;; amplitude, frequency, shape&#41;
+    wave &#61; shape &#61;&#61; &#34;sine&#34; ? sin : sign ∘ sin
+    return amplitude .* wave.&#40;frequency .* xs&#41;
+end
+lines&#33;&#40;ax, xs, ys&#41;
+show_markers &#61; map&#40;v -&#62; v.markers, form.values&#41;
+scatter&#33;&#40;ax, xs&#91;1:10:end&#93;, map&#40;y -&#62; y&#91;1:10:end&#93;, ys&#41;, visible &#61; show_markers&#41;
+fig</code></pre><img data-jscall-id="152" src="../../bonito/png/cell_output_115983980018336663551.png" /></div><h3 id="Colors" data-jscall-id="153">Colors</h3><p data-jscall-id="154">All widgets now take their colors from a shared <code data-jscall-id="155">colors</code> entry in the theme. <code data-jscall-id="156">Makie.derive_colors</code> generates a full set from an accent, a contrast and a background color:</p><pre data-jscall-id="157"><code class="language-julia" data-jscall-id="158">
+background, text &#61; RGBf&#40;0.08, 0.11, 0.09&#41;, RGBf&#40;0.86, 0.96, 0.87&#41;
+set_theme&#33;&#40;
+    backgroundcolor &#61; background, textcolor &#61; text,
+    colors &#61; Makie.derive_colors&#40;;
+        accent &#61; RGBf&#40;0.4, 0.85, 0.55&#41;, contrast &#61; text, background
+    &#41;
+&#41;</code></pre><p data-jscall-id="159">This is the data explorer with two other color schemes, where we also adjusted the colors of <code data-jscall-id="160">Axis</code>, <code data-jscall-id="161">Legend</code> and <code data-jscall-id="162">Table</code>:</p><p data-jscall-id="163"><img alt="Warm light color scheme" data-jscall-id="164" src="../../bonito/png/theme-warm4420088215441695375.png" /></p><p data-jscall-id="165"><img alt="Dark green color scheme" data-jscall-id="166" src="../../bonito/png/theme-dark14769237368945625689.png" /></p><h2 id="Complex Recipes/Block Recipes" data-jscall-id="167">Complex Recipes/Block Recipes</h2><p data-jscall-id="168">Plot recipes allow you to define a new plot as a combination of other plots. The same is now possible with blocks. You can define a new block type with <code data-jscall-id="169">&#64;Block</code> and implement it as a combination of other blocks in a layout with a <code data-jscall-id="170">initialize_block&#33;</code> method. The result can then be placed in a figure like any other block.</p><pre data-jscall-id="171"><code class="language-julia" data-jscall-id="172">
+# Block recipes can be added to a figure like any other block
+fig &#61; Figure&#40;&#41;
+block &#61; MyBlock&#40;fig&#91;1, 1&#93;, rand&#40;10&#41;&#41;
+
+# Blocks are now also allowed to directly create figures:
+fig, block &#61; MyBlock&#40;rand&#40;10&#41;&#41;</code></pre><h3 id="Short example" data-jscall-id="173">Short example</h3><p data-jscall-id="174">A fairly minimal <code data-jscall-id="175">MyBlock</code> implementation may look like this:</p><div class="markdown-body" data-jscall-id="176"><pre data-jscall-id="177"><code class="language-julia" data-jscall-id="178">&#64;Block MyBlock &#40;positions,&#41; begin
+    &#64;attributes begin
+        &#34;Color of scatter markers&#34;
+        color &#61; :red
+    end
+end
+
+Makie.conversion_trait&#40;::Type&#123;&#60;:MyBlock&#125;&#41; &#61; PointBased&#40;&#41;
+
+function Makie.initialize_block&#33;&#40;b::MyBlock&#41;
+    ax &#61; Axis&#40;b&#91;1, 1&#93;&#41;
+    scatter&#33;&#40;ax, b.positions, color &#61; b.color, label &#61; &#34;Scatter Plot&#34;&#41;
+    Legend&#40;b&#91;0, 1&#93;, ax, tellwidth &#61; false, tellheight &#61; true&#41;
+    return
+end
+
+f, b &#61; MyBlock&#40;rand&#40;10&#41;, color &#61; :orange&#41;</code></pre><img data-jscall-id="179" src="../../bonito/png/cell_output_218039225787395781513.png" /></div><p data-jscall-id="180">The <code data-jscall-id="181">&#64;Block</code> macro defines the name of the new block as <code data-jscall-id="182">MyBlock</code>. It then defines the name for converted arguments as <code data-jscall-id="183">positions</code>. Finally it defines a single attribute <code data-jscall-id="184">color</code> with a docstring in an <code data-jscall-id="185">&#64;attributes begin ... end</code> block. Note that blocks require converted arguments to be named for argument processing to succeed. There is no fallback name like in <code data-jscall-id="186">&#64;recipe</code>.</p><p data-jscall-id="187">After the macro there is an overload of <code data-jscall-id="188">conversion_trait</code> for the new block type. This tells the conversion pipeline how to convert the arguments given to <code data-jscall-id="189">MyBlock</code>. The result will be contained in <code data-jscall-id="190">block.positions</code>, just like with <code data-jscall-id="191">&#64;recipe</code>.</p><p data-jscall-id="192">The final part is the <code data-jscall-id="193">initialize_block&#33;&#40;b::MyBlock&#41;</code> implementation, which is analogous to <code data-jscall-id="194">plot&#33;&#40;p::MyPlot&#41;</code> for plot recipes. Here the blocks that make up <code data-jscall-id="195">MyBlock</code> are added to the parent <code data-jscall-id="196">b</code>. For this, the parent block acts like a <code data-jscall-id="197">GridLayout</code> or <code data-jscall-id="198">Figure</code>. Note that plots can also be added in a Block recipe, given an appropriate axis is created.</p><h4 id="Working with recipe blocks" data-jscall-id="199">Working with recipe blocks</h4><p data-jscall-id="200">The content of a recipe block can be accessed and manipulated in the same way it is in <code data-jscall-id="201">initialize_block&#33;&#40;&#41;</code>. If you wanted to add another plot to the axis of <code data-jscall-id="202">MyBlock</code> you could do so with <code data-jscall-id="203">plot&#33;&#40;b&#91;1, 1&#93;, ...&#41;</code>. If you wanted to add another block, you can add it with e.g. <code data-jscall-id="204">Label&#40;b&#91;-1, 1&#93;, &#34;Title&#34;&#41;</code>. If you want to get the Axis block out of <code data-jscall-id="205">b</code>, you can grab it from <code data-jscall-id="206">ax &#61; b.blocks&#91;1&#93;</code>. From there you can access the plots added to the axis <code data-jscall-id="207">ax.scene.plots</code>.</p><p data-jscall-id="208"><img alt="MyBlock with another plot and a title" data-jscall-id="209" src="../../bonito/png/block-recipe13214789586961088709.png" /></p><h4 id="" data-jscall-id="210"><code data-jscall-id="211">&#64;Block</code> macro</h4><p data-jscall-id="212">The example above does not include all the options the <code data-jscall-id="213">&#64;Block</code> macro provides. A more feature complete example would be:</p><pre data-jscall-id="214"><code class="language-julia" data-jscall-id="215">
+abstract type ParentType &#60;: Block end
+
+&#64;Block MyBlock &#60;: ParentType &#40;positions::Vector&#123;&#60;:Point&#125;,&#41; begin
+    field1
+    field2::Int
+    &#64;attributes begin
+        # undocumented
+        attribute1 &#61; 1
+        &#34;documented&#34;
+        attribute2 &#61; 2
+        &#34;documented &#43; typed&#34;
+        attribute3::Int &#61; 3
+    end
+end</code></pre><p data-jscall-id="216">This adds:</p><ul class=" style_2" style="" data-jscall-id="217"><li data-jscall-id="218"><p data-jscall-id="219">a parent type <code data-jscall-id="220">&#60;: ParentType</code> for the block</p></li><li data-jscall-id="221"><p data-jscall-id="222">a type annotation <code data-jscall-id="223">::Vector&#123;&#60;:Point&#125;</code> for the converted arguments, enabling type checks</p></li><li data-jscall-id="224"><p data-jscall-id="225">an untyped <code data-jscall-id="226">field1</code> and typed <code data-jscall-id="227">field2</code> which will be added to the <code data-jscall-id="228">MyBlock</code> struct directly</p></li><li data-jscall-id="229"><p data-jscall-id="230">an undocumented <code data-jscall-id="231">attribute1</code> and a typed <code data-jscall-id="232">attribute3</code></p></li></ul><p data-jscall-id="233">Adding a type annotation to an attribute causes the attribute to be passed to <code data-jscall-id="234">Makie.convert_for_attribute&#40;TargetType, value&#41;</code>, after which it must be of the given type. If the target type is not already handled by Makie and requires a conversion, a new method of <code data-jscall-id="235">Makie.convert_for_attribute&#40;::Type&#123;TargetType&#125;, value&#41;</code> needs to be implemented.</p><h4 id="Argument Conversions" data-jscall-id="236">Argument Conversions</h4><p data-jscall-id="237">Internally the only difference with argument handling between plot and block recipes is that block recipes do not include dim converts. This means that blocks call the same <code data-jscall-id="238">convert_arguments</code> interface, just with a block instead of a plot. You can thus define <code data-jscall-id="239">conversion_trait&#40;::Type&#123;MyBlock&#125;&#41;</code> or <code data-jscall-id="240">convert_arguments&#40;::Type&#123;MyBlock&#125;, args...&#41;</code> just like with plots. You can also use the <code data-jscall-id="241">used_attributes&#40;&#41;</code> interface to mark attributes &#40;or more generally keyword arguments&#41; as used by <code data-jscall-id="242">convert_arguments&#40;&#41;</code>. &#40;Using <code data-jscall-id="243">&#60;:MyBlock</code> is not necessary here because blocks are not a parametric type.&#41;</p><h3 id="Traditional Blocks" data-jscall-id="244">Traditional Blocks</h3><p data-jscall-id="245">The changes made to the block infrastructure should have little effect on pre-0.25 blocks. The main change for them is that attributes moved from fields to a compute graph. This should not break old <code data-jscall-id="246">initialize_block&#33;&#40;&#41;</code> implementations, as attributes can be accessed the same way they did before and they can be treated as Observables. Using <code data-jscall-id="247">notify&#40;block.attribute&#41;</code> to initialize observable chains of a block should also continue to work, even if the attribute is now a compute graph node.</p><h2 id="" data-jscall-id="248">Upright Images <a href="https://github.com/MakieOrg/Makie.jl/pull/5638" data-jscall-id="249">#5638</a></h2><p data-jscall-id="250">If you ever plotted a photo with Makie, you probably wrote <code data-jscall-id="251">image&#40;rotr90&#40;img&#41;&#41;</code>. This is no longer necessary:</p><div class="markdown-body" data-jscall-id="252"><pre data-jscall-id="253"><code class="language-julia" data-jscall-id="254">using CairoMakie
+CairoMakie.activate&#33;&#40;&#41;
+
+cow &#61; Makie.loadasset&#40;&#34;cow.png&#34;&#41;
+
+f &#61; Figure&#40;size &#61; &#40;800, 350&#41;&#41;
+old_axis &#61; &#40;title &#61; &#34;before&#34;, yreversed &#61; false, aspect &#61; nothing&#41;
+image&#40;f&#91;1, 1&#93;, cow, transpose &#61; false, axis &#61; old_axis&#41;
+image&#40;f&#91;1, 2&#93;, cow, axis &#61; &#40;title &#61; &#34;v0.25&#34;,&#41;&#41;
+f</code></pre><img data-jscall-id="255" src="../../bonito/png/cell_output_34321466771733943891.png" /></div><p data-jscall-id="256"><code data-jscall-id="257">image</code> now treats the first index as the row, like image packages do. If it creates an axis, it also sets <code data-jscall-id="258">yreversed &#61; true</code> and <code data-jscall-id="259">aspect &#61; DataAspect&#40;&#41;</code>. <code data-jscall-id="260">heatmap</code> is meant for data on a grid and still uses x first.</p><p data-jscall-id="261">Pixel centers now lie on integers, so <code data-jscall-id="262">img&#91;i, j&#93;</code> is centered at <code data-jscall-id="263">x &#61; j, y &#61; i</code> and you can annotate an image with its indices:</p><div class="markdown-body" data-jscall-id="264"><pre data-jscall-id="265"><code class="language-julia" data-jscall-id="266">brightness &#61; &#91;exp&#40;-&#40;&#40;i - 12&#41;^2 &#43; &#40;j - 30&#41;^2&#41; / 50&#41; &#43; 0.2rand&#40;&#41; for i in 1:30, j in 1:45&#93;
+i, j &#61; Tuple&#40;argmax&#40;brightness&#41;&#41;
+
+f, ax, pl &#61; image&#40;brightness, interpolate &#61; false, figure &#61; &#40;size &#61; &#40;500, 350&#41;,&#41;&#41;
+scatter&#33;&#40;ax, j, i, marker &#61; &#39;○&#39;, markersize &#61; 40, color &#61; :red&#41;
+f</code></pre><img data-jscall-id="267" src="../../bonito/png/cell_output_411994756689342633257.png" /></div><p data-jscall-id="268">To update existing code:</p><table data-jscall-id="269"><tr data-jscall-id="270"><th data-jscall-id="271" align="left">Before</th><th data-jscall-id="272" align="left">Now</th></tr><tr data-jscall-id="273"><td data-jscall-id="274" align="left"><code data-jscall-id="275">image&#40;rotr90&#40;img&#41;&#41;</code></td><td data-jscall-id="276" align="left"><code data-jscall-id="277">image&#40;img&#41;</code></td></tr><tr data-jscall-id="278"><td data-jscall-id="279" align="left"><code data-jscall-id="280">image&#40;data&#41;</code> with x as the first dimension</td><td data-jscall-id="281" align="left"><code data-jscall-id="282">image&#40;data, transpose &#61; false, axis &#61; &#40;yreversed &#61; false,&#41;&#41;</code> or <code data-jscall-id="283">heatmap&#40;data&#41;</code></td></tr><tr data-jscall-id="284"><td data-jscall-id="285" align="left"><code data-jscall-id="286">image&#40;img&#41;</code> spanning <code data-jscall-id="287">0..w</code> and <code data-jscall-id="288">0..h</code></td><td data-jscall-id="289" align="left"><code data-jscall-id="290">image&#40;0..w, 0..h, img&#41;</code></td></tr></table><p data-jscall-id="291">Note that <code data-jscall-id="292">image&#33;</code> does not change an axis that already exists. If you create it yourself, use <code data-jscall-id="293">Axis&#40;f&#91;1, 1&#93;, yreversed &#61; true, aspect &#61; DataAspect&#40;&#41;&#41;</code>.</p><h2 id="" data-jscall-id="294">Mesh Strokes <a href="https://github.com/MakieOrg/Makie.jl/pull/5727" data-jscall-id="295">#5727</a></h2><p data-jscall-id="296"><code data-jscall-id="297">mesh</code> and <code data-jscall-id="298">surface</code> can now draw their own edges with <code data-jscall-id="299">strokewidth</code>, <code data-jscall-id="300">strokecolor</code> and <code data-jscall-id="301">strokeedges</code>. Unlike a <code data-jscall-id="302">wireframe</code> on top of the mesh, they don&#39;t fight with the faces for depth, and quads don&#39;t show their diagonals:</p><p data-jscall-id="303"><img alt="Comparison of wireframe and stroke" data-jscall-id="304" src="../../bonito/png/stroke-comparison10408178937887011001.png" /></p><p data-jscall-id="305">Strokes can also be transparent, which cuts the edges out of the surface:</p><div class="markdown-body" data-jscall-id="306"><pre data-jscall-id="307"><code class="language-julia" data-jscall-id="308">using GLMakie
+using GLMakie.GeometryBasics
+GLMakie.activate&#33;&#40;px_per_unit &#61; 2&#41;
+
+# a torus made of quads
+us, vs &#61; range&#40;0, 2pi, 33&#41;&#91;1:&#40;end - 1&#41;&#93;, range&#40;0, 2pi, 17&#41;&#91;1:&#40;end - 1&#41;&#93;
+ps &#61; map&#40;Iterators.product&#40;us, vs&#41;&#41; do &#40;u, v&#41;
+    r &#61; 1 &#43; 0.4cos&#40;v&#41;
+    return Point3f&#40;r * cos&#40;u&#41;, r * sin&#40;u&#41;, 0.4sin&#40;v&#41;&#41;
+end
+index&#40;i, j&#41; &#61; LinearIndices&#40;ps&#41;&#91;mod1&#40;i, end&#41;, mod1&#40;j, end&#41;&#93;
+quads &#61; &#91;
+    QuadFace&#40;index&#40;i, j&#41;, index&#40;i &#43; 1, j&#41;, index&#40;i &#43; 1, j &#43; 1&#41;, index&#40;i, j &#43; 1&#41;&#41;
+        for i in 1:32, j in 1:16
+&#93;
+torus &#61; GeometryBasics.Mesh&#40;vec&#40;ps&#41;, vec&#40;quads&#41;&#41;
+
+f &#61; Figure&#40;size &#61; &#40;1000, 300&#41;, figure_padding &#61; 0&#41;
+kwargs &#61; &#40;strokeedges &#61; :all, axis &#61; &#40;type &#61; LScene, show_axis &#61; false&#41;&#41;
+mesh&#40;f&#91;1, 1&#93;, torus; color &#61; :orange, strokecolor &#61; :black, strokewidth &#61; 1.5, kwargs...&#41;
+mesh&#40;f&#91;1, 2&#93;, torus; color &#61; :orange, strokecolor &#61; :transparent, strokewidth &#61; 5, kwargs...&#41;
+mesh&#40;
+    f&#91;1, 3&#93;, torus; color &#61; :transparent, transparency &#61; true,
+    strokecolor &#61; :black, strokewidth &#61; 1.5, kwargs...
+&#41;
+f</code></pre><img data-jscall-id="309" src="../../bonito/png/cell_output_53243626919906843412.png" /></div><p data-jscall-id="310"><code data-jscall-id="311">strokeedges &#61; :boundary</code> &#40;default&#41; only draws edges that belong to a single face, i.e. the outline. <code data-jscall-id="312">:all</code> includes the edges between faces.</p><h3 id="Mesh Rendering in CairoMakie" data-jscall-id="313">Mesh Rendering in CairoMakie</h3><p data-jscall-id="314">CairoMakie often drew the faces of 3D meshes in the wrong order, because Cairo has no depth buffer. It now has a software rasterizer for the plots where that matters, which gets close to GLMakie. This is the figure from above in CairoMakie:</p><div class="markdown-body" data-jscall-id="315"><pre data-jscall-id="316"><code class="language-julia" data-jscall-id="317">using CairoMakie
+CairoMakie.activate&#33;&#40;&#41;
+f</code></pre><img data-jscall-id="318" src="../../bonito/png/cell_output_62968727490543829101.png" /></div><h2 id="" data-jscall-id="319">Text <a href="https://github.com/MakieOrg/Makie.jl/pull/5717" data-jscall-id="320">#5717</a></h2><p data-jscall-id="321">Other packages can now take over how text is rendered, for example to use an actual TeX installation. We&#39;re working on LaTeX and Typst handlers for <a href="https://github.com/MakieOrg/MakieTeX.jl/pull/73" data-jscall-id="322">MakieTeX</a>. All text in this figure was rendered by TeX:</p><p data-jscall-id="323"><img alt="Figure with text rendered by TeX" data-jscall-id="324" src="../../bonito/png/text-latex18023980315264128165.png" /></p><p data-jscall-id="325">A package does this by adding a <code data-jscall-id="326">Makie.layout_text</code> method for its own handler type. You select the handler with the <code data-jscall-id="327">text_handler</code> attribute or in the theme, where it also applies to titles, labels, ticks and legends. This small example adds bold and italic text with Markdown syntax:</p><div class="markdown-body" data-jscall-id="328"><pre data-jscall-id="329"><code class="language-julia" data-jscall-id="330">using CairoMakie
+CairoMakie.activate&#33;&#40;&#41;
+
+struct MarkdownText end
+
+function Makie.layout_text&#40;::MarkdownText, str::String, attributes::Makie.TextAttributes&#41;
+    parts &#61; map&#40;eachmatch&#40;r&#34;\*\*&#40;.&#43;?&#41;\*\*|\*&#40;.&#43;?&#41;\*|&#91;^*&#93;&#43;&#34;, str&#41;&#41; do m
+        bold, italic &#61; m.captures
+        isnothing&#40;bold&#41; || return rich&#40;String&#40;bold&#41;, font &#61; :bold&#41;
+        isnothing&#40;italic&#41; || return rich&#40;String&#40;italic&#41;, font &#61; :italic&#41;
+        return String&#40;m.match&#41;
+    end
+    # let Makie lay out the rich text
+    return Makie.layout_text&#40;nothing, rich&#40;parts...&#41;, attributes&#41;
+end
+
+with_theme&#40;text_handler &#61; MarkdownText&#40;&#41;&#41; do
+    f, ax, p &#61; lines&#40;
+        0 .. 10, x -&#62; exp&#40;-0.3x&#41; * cos&#40;2x&#41;, label &#61; &#34;*damped* oscillation&#34;,
+        figure &#61; &#40;size &#61; &#40;600, 350&#41;,&#41;,
+        axis &#61; &#40;
+            title &#61; &#34;A title with *italic* and **bold** text&#34;, titlefont &#61; :regular,
+            xlabel &#61; &#34;time *t* in **seconds**&#34;,
+        &#41;
+    &#41;
+    axislegend&#40;ax&#41;
+    f
+end</code></pre><img data-jscall-id="331" src="../../bonito/png/cell_output_717033503332262664091.png" /></div><h3 id="Glyphs" data-jscall-id="332">Glyphs</h3><p data-jscall-id="333"><code data-jscall-id="334">text</code> is now a recipe on top of a new <code data-jscall-id="335">Glyphs</code> primitive and no longer repeats the layout when only the position or color changes. With 4000 strings in CairoMakie, a color update went from 32.4 ms to 5.0 ms, and a position update from 33.8 ms to 0.1 ms. If you read render attributes like <code data-jscall-id="336">sdf_uv</code> or <code data-jscall-id="337">quad_offset</code> from a <code data-jscall-id="338">text</code> plot, you can now find them in its <code data-jscall-id="339">Glyphs</code> child.</p><h3 id="Breaking Changes" data-jscall-id="340">Breaking Changes</h3><ul class=" style_2" style="" data-jscall-id="341"><li data-jscall-id="342"><p data-jscall-id="343"><code data-jscall-id="344">color</code>, <code data-jscall-id="345">strokecolor</code>, <code data-jscall-id="346">strokewidth</code>, <code data-jscall-id="347">fontsize</code> and <code data-jscall-id="348">rotation</code> can be set per string, but no longer per character. Use <code data-jscall-id="349">rich</code> text to style parts of a string.</p></li><li data-jscall-id="350"><p data-jscall-id="351"><code data-jscall-id="352">align &#61; &#40;halign, :baseline&#41;</code> now places <code data-jscall-id="353">rich</code> text and <code data-jscall-id="354">LaTeXString</code>s on their baseline, like it does for normal strings.</p></li><li data-jscall-id="355"><p data-jscall-id="356">With <code data-jscall-id="357">justification &#61; automatic</code>, a numeric <code data-jscall-id="358">halign</code> is also used to justify lines.</p></li><li data-jscall-id="359"><p data-jscall-id="360">Text should be passed as <code data-jscall-id="361">text&#40;positions, text &#61; strings&#41;</code>. Passing strings as arguments or using <code data-jscall-id="362">position</code> is deprecated.</p></li></ul><h2 id="Dim Converts" data-jscall-id="363">Dim Converts</h2><h3 id="General" data-jscall-id="364">General</h3><p data-jscall-id="365">Dim converts are Makie&#39;s system for handling dates and time, units, categorical data and other data that needs to synchronize across plots. Up until 0.25, this only worked with <code data-jscall-id="366">x, y</code> and <code data-jscall-id="367">x, y, z</code> data, meaning data where each plot argument represents one dimension and either 2 or 3 were present. The system has now been expanded to also allow point-like data, different argument orders &#40;e.g. <code data-jscall-id="368">y, x</code>&#41;, arguments that are not dimensional &#40;e.g. the matrix passed to image&#41; as well as multiple arguments acting in the same dimension. As a result almost every plot now works with dim converts.</p><pre data-jscall-id="369"><code class="language-julia" data-jscall-id="370">using CairoMakie
+using Makie.Unitful</code></pre><div class="markdown-body" data-jscall-id="371"><pre data-jscall-id="372"><code class="language-julia" data-jscall-id="373">cow &#61; Makie.loadasset&#40;&#34;cow.png&#34;&#41;
+f,a,p &#61; image&#40;0u&#34;s&#34; .. 10u&#34;s&#34;, 0u&#34;m&#34; .. 10u&#34;m&#34;, cow&#41;
+scatter&#33;&#40;
+    a, &#91;&#40;3.4u&#34;s&#34;, 4u&#34;m&#34;&#41;, &#40;6.5u&#34;s&#34;, 4.1u&#34;m&#34;&#41;&#93;,
+    color &#61; :black, markersize &#61; 20, strokewidth &#61; 10, strokecolor &#61; :white, marker &#61; Circle
+&#41;
+barplot&#33;&#40;
+    a, &#40;1:9&#41; .* u&#34;m&#34;, 3 .* cos.&#40;-0.5:0.3:1.9&#41;.^2 .* u&#34;s&#34;, direction &#61; :x,
+    color &#61; 1:9, strokewidth &#61; 2
+&#41;
+hlines&#33;&#40;
+    a, &#40;1:9&#41; .* u&#34;m&#34;, xmin &#61; 1 .- 0.3 .* cos.&#40;-0.5:0.3:1.9&#41;.^2,
+    color &#61; 1:9, linewidth &#61; 10
+&#41;
+f</code></pre><img data-jscall-id="374" src="../../bonito/png/cell_output_911604429082220315544.png" /></div><p data-jscall-id="375">We also added some more dim converts related attributes to <code data-jscall-id="376">Axis</code> and <code data-jscall-id="377">Axis3</code>. You can use <code data-jscall-id="378">x_unit_in_ticklabel</code> &#40;etc.&#41; to toggle units &#40;or Dates, Categorical values&#41; appearing in ticklabels, <code data-jscall-id="379">x_unit_in_label</code> &#40;etc.&#41; to toggle them in axis labels, and <code data-jscall-id="380">xlabel_suffix</code> &#40;etc.&#41; to set a formatter for units in axis labels.</p><p data-jscall-id="381"><img alt="Options for units in tick labels and axis labels" data-jscall-id="382" src="../../bonito/png/dim-convert-labels1481385498281333614.png" /></p><p data-jscall-id="383">To make dim converts compatible with all the different argument structures recipes may have we added two new interface functions: <code data-jscall-id="384">Makie.argument_dims&#40;&#41;</code> and <code data-jscall-id="385">Makie.argument_dim_kwargs&#40;&#41;</code>. The first allows you to map arguments to the dimensions they should convert with. The second allows you to mark attributes to be passed to <code data-jscall-id="386">argument_dims&#40;&#41;</code> as keyword arguments, so they can be included in that decision.</p><pre data-jscall-id="387"><code class="language-julia" data-jscall-id="388">
+# If MyPlot is called with two arguments, they are dimension 1 and 2
+Makie.argument_dims&#40;::Type&#123;&#60;:MyPlot&#125;, x, y&#41; &#61; &#40;1, 2&#41;
+
+# A vector of points has an inner set of dimensions
+Makie.argument_dims&#40;::Type&#123;&#60;:MyPlot&#125;, ps::Vector&#123;&#60;:Point&#123;N&#125;&#125;&#41; where &#123;N&#125; &#61; &#40;1:N,&#41;
+
+# If the first argument is a function it should not be dim converted
+Makie.argument_dims&#40;::Type&#123;&#60;:MyPlot&#125;, f::Function, x&#41; &#61; &#40;0, 1&#41;
+
+# The last argument acts in the x or y dimension depending on &#34;direction&#34;
+Makie.argument_dim_kwargs&#40;::Type&#123;&#60;:MyPlot&#125;&#41; &#61; &#40;:direction,&#41;
+function Makie.argument_dims&#40;::Type&#123;&#60;:MyPlot&#125;, x, y, w; direction&#41;
+    return &#40;1, 2, ifelse&#40;direction &#61;&#61; :x, 1, 2&#41;&#41;
+end</code></pre><p data-jscall-id="389">Note that the default <code data-jscall-id="390">argument_dims</code> can already handle point-like data and x, y&#40;, z&#41; data. If included via <code data-jscall-id="391">argument_dim_kwargs</code> it will also handle <code data-jscall-id="392">direction</code> and <code data-jscall-id="393">orientation</code>.</p><p data-jscall-id="394"><img alt="Units follow the direction of a barplot" data-jscall-id="395" src="../../bonito/png/argument-dims4270158221905179574.png" /></p><h3 id="Color dim converts" data-jscall-id="396">Color dim converts</h3><p data-jscall-id="397">Dim converts have been made available for <code data-jscall-id="398">color</code> inputs or more specifically values that map to colors through colormapping. This does not just affect the <code data-jscall-id="399">color</code> attributes, but also color-like arguments like the matrix passed to a <code data-jscall-id="400">heatmap</code>. As such the following can now be processed:</p><div class="markdown-body" data-jscall-id="401"><pre data-jscall-id="402"><code class="language-julia" data-jscall-id="403">using CairoMakie
+using Dates
+
+f, a, p &#61; heatmap&#40;Second.&#40;rand&#40;1:60, 10, 10&#41;&#41;&#41;
+Colorbar&#40;f&#91;1, 2&#93;, p&#41;
+f</code></pre><img data-jscall-id="404" src="../../bonito/png/cell_output_1014264233802210321793.png" /></div><p data-jscall-id="405">Arguments that use the color dim convert should be marked as dimension 4 in <code data-jscall-id="406">Makie.argument_dims</code>. If needed, the arguments will then be processed by color dim converts.</p><p data-jscall-id="407">Note that color dim converts are not shared across plots by default. If you want two plots to use the same dim convert you have to explicitly pass <code data-jscall-id="408">plot&#33;&#40;..., color_dim_convert &#61; other.color_dim_convert&#41;</code>. The reason for this is that color values interact with a bunch of other attributes whose handling isn&#39;t clear. Specifically the colormap, colorrange, lowclip, highclip, nan_color and colorscale could all be required to match for sharing, or allowed to differ, or be something that is shared alongside the dim convert.</p><h2 id="Attributes and Themes" data-jscall-id="409">Attributes and Themes</h2><h3 id="" data-jscall-id="410">Observable Wrapping <a href="https://github.com/MakieOrg/Makie.jl/pull/5808" data-jscall-id="411">#5808</a></h3><p data-jscall-id="412"><code data-jscall-id="413">Attributes</code> used to act as the container for plot and block attributes. Since those needed to be updatable, every entry was converted to an Observable. Now that we use compute graphs for plot and block attributes, this behavior is no longer needed. As such we removed the automatic Observable wrapping from <code data-jscall-id="414">Attributes</code> &#40;and the alias <code data-jscall-id="415">Theme</code>&#41;.</p><h3 id="" data-jscall-id="416">DocumentedAttributes Refactor <a href="https://github.com/MakieOrg/Makie.jl/pull/5620" data-jscall-id="417">#5620</a></h3><p data-jscall-id="418">We have refactored <code data-jscall-id="419">DocumentedAttributes</code>, which represents the default attributes of a <code data-jscall-id="420">Plot</code> and now also <code data-jscall-id="421">Block</code>. While most of this refactor is internal, it may still be useful to explain the new state of things.</p><p data-jscall-id="422"><code data-jscall-id="423">DocumentedAttributes</code> are created with <code data-jscall-id="424">&#64;recipe</code>, <code data-jscall-id="425">&#64;Block</code> &#40;inside an <code data-jscall-id="426">&#64;attributes</code> block&#41; or more directly by <code data-jscall-id="427">&#64;DocumentedAttributes</code>. All of them are now processed by the same underlying code and follow the same syntax. Ignoring nested attributes &#40;discussed below&#41;, the current syntax is basically just a combination of what plots and blocks used.</p><pre data-jscall-id="428"><code class="language-julia" data-jscall-id="429">
+dattr &#61; &#64;DocumentedAttributes begin
+    # simple, undocumented entry
+    attr &#61; 1
+
+    # with documentation
+    &#34;This sets the color of something&#34;
+    color &#61; :red
+
+    # type annotations &#40;currently ignored by plots&#41;
+    typed::Float32 &#61; 1f0
+
+    # Inherited from theme, with 1 as the fallback value
+    themed_attr &#61; &#64;inherit theme_key 1
+    # There are a lot of variants of this. Variations include:
+    # - &#96;theme_key&#96; can be a Symbol, or a tuple of either for nested theme entries.
+    # - The fallback value can be omitted.
+    # - A callback can be added as the first value &#64;inherit callback theme_key fallback
+    # - Inherit&#40;...&#41; and inherit&#40;...&#41; can be used instead of &#64;inherit
+
+    # Other &#96;DocumentedAttributes&#96; can be inserted with:
+    other_attr...
+    # Typically: &#96;Makie.mixin_generic_plot_attributes&#40;&#41;...&#96;
+    # Or: &#96;Makie.filtered_attributes&#40;Scatter, exclude/allow &#61; ...&#41;...&#96;
+end</code></pre><p data-jscall-id="430">Note that blocks now always insert a few layouting related attributes via <code data-jscall-id="431">Makie.mixin_block_layout_attributes&#40;&#41;...</code>. If these aren&#39;t changed &#40;added with a different value or docstring&#41; they can be omitted.</p><p data-jscall-id="432">The refactor also touched the initialization of Plot and Block attributes. There may be some subtle changes here due to bugs/unclear behavior. They now prioritize different sources consistently, in the following order:</p><ol class=" style_2" style="" data-jscall-id="433"><li data-jscall-id="434"><p data-jscall-id="435">Keyword Arguments</p></li><li data-jscall-id="436"><p data-jscall-id="437">Attribute passthrough &#40;e.g. <code data-jscall-id="438">attr</code> in <code data-jscall-id="439">plot&#33;&#40;parent, attr, args...; kwargs...&#41;</code>&#41;</p></li><li data-jscall-id="440"><p data-jscall-id="441">Theme overwrites, i.e. <code data-jscall-id="442">theme&#91;Plot/Block type&#93;&#91;attribute name&#93;</code></p></li><li data-jscall-id="443"><p data-jscall-id="444">Defaults from <code data-jscall-id="445">DocumentedAttributes</code></p><ol class=" style_2" style="" data-jscall-id="446"><li data-jscall-id="447"><p data-jscall-id="448">If the entry inherits, use <code data-jscall-id="449">theme&#91;theme_key&#93;</code>, otherwise the value</p></li><li data-jscall-id="450"><p data-jscall-id="451">If the entry can&#39;t inherit, use the <code data-jscall-id="452">fallback</code></p></li></ol></li></ol><p data-jscall-id="453"><img alt="Priority of attribute sources" data-jscall-id="454" src="../../bonito/png/attribute-priority2815380157311367708.png" /></p><h3 id="" data-jscall-id="455">Attribute Deprecations <a href="https://github.com/MakieOrg/Makie.jl/pull/5903" data-jscall-id="456">#5903</a></h3><p data-jscall-id="457">You can now use <code data-jscall-id="458">&#64;deprecate old new</code> within <code data-jscall-id="459">&#64;recipe</code>, <code data-jscall-id="460">&#64;DocumentedAttributes</code> or the <code data-jscall-id="461">&#64;attributes</code> section of <code data-jscall-id="462">&#64;Block</code> to mark an attribute as deprecated. The <code data-jscall-id="463">new</code> attribute needs to be defined normally. The <code data-jscall-id="464">old</code> one can be defined and will default to the value of the new attribute. A custom deprecation warning can be added with a string above the <code data-jscall-id="465">&#64;deprecate</code> expression, just like a docstring for normal attributes. When creating a plot or Block, both the new and old attributes are added as inputs. Their content is then merged such that the most recently updated value is available in <code data-jscall-id="466">attr.new</code>.</p><h3 id="" data-jscall-id="467">Nested Plot and Block Attributes <a href="https://github.com/MakieOrg/Makie.jl/pull/5482" data-jscall-id="468">#5482</a>, <a href="https://github.com/MakieOrg/Makie.jl/pull/5620" data-jscall-id="469">#5620</a></h3><p data-jscall-id="470">With 0.25 nested attributes are now supported directly by the compute graph.</p><h4 id="Makie before 0.25" data-jscall-id="471">Makie before 0.25</h4><p data-jscall-id="472">Since 0.24 nested attributes were more or less broken. Defining them in a recipe</p><pre data-jscall-id="473"><code class="language-julia" data-jscall-id="474">
+&#64;recipe MyPlot begin
+    outer &#61; Attributes&#40;
+        inner1 &#61; 1.0,
+        inner2 &#61; 1
+    &#41;
+end</code></pre><p data-jscall-id="475">would not create some kind of nested compute graph structure. Instead the <code data-jscall-id="476">Attributes</code> would be treated like any other default value, i.e. as the initial value of the <code data-jscall-id="477">plot.outer</code> node. As a result accessing nested attributes required fetching the node first <code data-jscall-id="478">outer &#61; plot.outer&#91;&#93;</code> and then working with the enclosed observable <code data-jscall-id="479">outer.inner1</code>. In a recipe this means either working with them as observables or adding them as inputs with <code data-jscall-id="480">add_input&#33;&#40;plot, :outer_inner1, plot.outer&#91;&#93;.inner1&#41;</code>. In either case a user could break interactivity by updating <code data-jscall-id="481">plot.outer &#61; Attributes&#40;...&#41;</code>. Furthermore calling <code data-jscall-id="482">myplot&#40;..., outer &#61; &#40;x &#61; 2.0,&#41;&#41;</code> would not validate names and overwrite <code data-jscall-id="483">outer</code> entirely rather than merging with the nested defaults. All of this is also true for the old <code data-jscall-id="484">&#64;recipe ... do scene ... end</code> style of recipes.</p><h4 id="Makie after 0.25" data-jscall-id="485">Makie after 0.25</h4><p data-jscall-id="486">With the 0.25 release nested attributes are now supported in a consistent manner across &#40;new&#41; plot and Block recipes.</p><p data-jscall-id="487"><img alt="Nested attributes before and after 0.25" data-jscall-id="488" src="../../bonito/png/nested-attributes2925234963168658699.png" /></p><h5 id="Nested Attribute Definition" data-jscall-id="489">Nested Attribute Definition</h5><p data-jscall-id="490"><code data-jscall-id="491">&#64;attributes begin ... end</code> blocks are used to define nested attributes. Docstrings can be added not just to the inner &#34;leaf&#34; attributes, but also to the branches containing them.</p><pre data-jscall-id="492"><code class="language-julia" data-jscall-id="493">
+&#64;recipe MyPlot begin
+    &#34;outer container&#34;
+    outer &#61; &#64;attributes begin
+        &#34;inner1&#34;
+        inner1 &#61; 1.0
+        inner2 &#61; 1
+    end
+end</code></pre><p data-jscall-id="494">These docstrings can be queried with <code data-jscall-id="495">?MyPlot.outer</code> or <code data-jscall-id="496">help&#40;MyPlot, :outer, :inner1&#41;</code> for nested attributes. Mixin expressions, e.g. <code data-jscall-id="497">Makie.documented_attributes&#40;Scatter&#41;...</code> can also be used within an <code data-jscall-id="498">&#64;attributes</code> block.</p><p data-jscall-id="499"><strong data-jscall-id="500">Note:</strong> The old <code data-jscall-id="501">&#64;recipe .... do scene ... end</code> style of recipes now translates <code data-jscall-id="502">Attributes&#40;&#41;</code> to <code data-jscall-id="503">&#64;attributes</code> blocks. The newer <code data-jscall-id="504">&#64;recipe ... begin ... end</code> style does not, and instead continues to treat them as values.</p><h5 id="Access and Updates" data-jscall-id="505">Access and Updates</h5><p data-jscall-id="506">Nested attributes are converted to individual compute nodes. Their names are a merged version of their nesting path, e.g. <code data-jscall-id="507">Symbol&#40;&#34;outer.inner1&#34;&#41;</code>. They can be accessed using that name directly, or more comfortably using nested <code data-jscall-id="508">getindex</code> or <code data-jscall-id="509">getproperty</code> expressions:</p><pre data-jscall-id="510"><code class="language-julia" data-jscall-id="511">
+plot&#91;Symbol&#40;&#34;outer.inner1&#34;&#41;&#93;
+plot.outer.inner1
+plot&#91;:outer&#93;&#91;:inner1&#93;</code></pre><p data-jscall-id="512">Accessing an incomplete path, e.g. <code data-jscall-id="513">plot.outer</code>, will show all the attributes inside that branch.</p><p data-jscall-id="514">Attributes can be updated with <code data-jscall-id="515">setproperty</code> and <code data-jscall-id="516">setindex</code> expressions just like unnested attributes. <code data-jscall-id="517">update&#33;&#40;&#41;</code> allows the merged name or tuples to be used to refer to an attribute. Additionally plots also allow a branch to be updated with a dict-like container.</p><pre data-jscall-id="518"><code class="language-julia" data-jscall-id="519">
+plot&#91;Symbol&#40;&#34;outer.inner1&#34;&#41;&#93; &#61; 1
+plot.outer.inner1 &#61; 1
+plot&#91;:outer&#93;&#91;:inner1&#93; &#61; 1
+update&#33;&#40;plot, Symbol&#40;&#34;outer.inner1&#34;&#41; &#61;&#62; 1&#41;
+update&#33;&#40;plot, Dict&#40;&#40;:outer, :inner1&#41; &#61;&#62; 1&#41;&#41;
+plot.outer &#61; Dict&#40;:inner1 &#61;&#62; 1&#41;</code></pre><p data-jscall-id="520"><img alt="Updating nested attributes of a Table" data-jscall-id="521" src="../../bonito/png/nested-table17199681541141821979.png" /></p><h5 id="Computations" data-jscall-id="522">Computations</h5><p data-jscall-id="523">Since nested attributes lower to individual compute nodes they can be addressed without problems. They can be referred to by a tuple or a merged symbol, or they can directly be passed as a node. Outputs can be created in nested scope if their name is given as a tuple.</p><pre data-jscall-id="524"><code class="language-julia" data-jscall-id="525">
+# by name
+map&#33;&#40;plot, &#91;&#40;:outer, :inner1&#41;, Symbol&#40;&#34;outer.inner2&#34;&#41;&#93;, :output&#41; do x1, x2
+    ...
+end
+# creates: plot.output
+
+# explicit node &#40;can be mixed&#41;
+map&#33;&#40;plot, &#91;plot.outer.inner1, &#40;:outer, :inner2&#41;&#93;, &#40;:outer, :output&#41;&#41; do x1, x2
+    ...
+end
+# creates: plot.outer.output</code></pre><p data-jscall-id="526">Computations can also be defined relative to a nesting scope, e.g. <code data-jscall-id="527">plot.outer</code>. The input and output names are then evaluated relative to that scope, e.g. <code data-jscall-id="528">:inner1</code> will refer to <code data-jscall-id="529">plot.outer.inner1</code>. This can be useful if you have a set of computations that needs to act in different contexts. For example <code data-jscall-id="530">Axis</code> now has an <code data-jscall-id="531">xaxis</code> and <code data-jscall-id="532">yaxis</code> scope which contains the respective tick and label calculations.</p><pre data-jscall-id="533"><code class="language-julia" data-jscall-id="534">
+# scoped &#40;explicitly passed nodes can escape scope&#41;
+map&#33;&#40;plot.outer, &#91;:inner1, plot.other&#93;, :output&#41; do x1, x2
+    ...
+end
+# creates: plot.outer.output</code></pre><h4 id="Old Recipes" data-jscall-id="535">Old Recipes</h4><p data-jscall-id="536">Old recipes, e.g.</p><pre data-jscall-id="537"><code class="language-julia" data-jscall-id="538">
+&#64;recipe MyPlot do scene
+    return Attributes&#40;
+        a &#61; 1,
+        b &#61; theme&#40;scene, :markercolor&#41;
+    &#41;
+end</code></pre><p data-jscall-id="539">are now marked as deprecated. The <code data-jscall-id="540">&#64;recipe ... begin ... end</code> style &#40;Makie 0.21&#43;&#41; should be used instead. The translation should be relatively straight forward:</p><ul class=" style_2" style="" data-jscall-id="541"><li data-jscall-id="542"><p data-jscall-id="543">the outer most <code data-jscall-id="544">Attributes&#40;&#41;</code> call is dropped</p></li><li data-jscall-id="545"><p data-jscall-id="546"><code data-jscall-id="547">theme&#40;scene, :key&#41;</code> translates to <code data-jscall-id="548">&#64;inherit :key</code></p></li><li data-jscall-id="549"><p data-jscall-id="550">nested <code data-jscall-id="551">Attributes&#40;...&#41;</code> translate to <code data-jscall-id="552">&#64;attributes begin ... end</code></p></li><li data-jscall-id="553"><p data-jscall-id="554"><code data-jscall-id="555">default_theme&#40;scene, PlotType&#41;</code> translates to <code data-jscall-id="556">documented_attributes&#40;PlotType&#41;</code>, <code data-jscall-id="557">filtered_attributes&#40;PlotType&#41;</code> or explicitly defining attributes depending on its usage</p></li></ul><p data-jscall-id="558">And additionally you will be able to set docstrings by adding a string above an attribute definition.</p><p data-jscall-id="559">The example above translates to:</p><pre data-jscall-id="560"><code class="language-julia" data-jscall-id="561">
+&#64;recipe MyPlot begin
+    a &#61; 1
+    b &#61; &#64;inherit :markercolor
+end</code></pre><p data-jscall-id="562">Note that <code data-jscall-id="563">?Makie.&#64;DocumentedAttributes</code> now documents the syntax for attributes within <code data-jscall-id="564">&#64;recipe</code>, <code data-jscall-id="565">&#64;Block</code> and <code data-jscall-id="566">Makie.&#64;DocumentedAttributes</code>.</p><h2 id="" data-jscall-id="567">DataInspector <a href="https://github.com/MakieOrg/Makie.jl/pull/5241" data-jscall-id="568">#5241</a></h2><p data-jscall-id="569">Makie 0.25 includes a full rework of <code data-jscall-id="570">DataInspector</code>.</p><h3 id="Usage" data-jscall-id="571">Usage</h3><p data-jscall-id="572">From an end-user perspective the changes include:</p><ul class=" style_2" style="" data-jscall-id="573"><li data-jscall-id="574"><p data-jscall-id="575"><code data-jscall-id="576">inspector_label</code> now consistently works when set in recipe plots</p></li><li data-jscall-id="577"><p data-jscall-id="578"><code data-jscall-id="579">inspector_label</code> can now be a plain <code data-jscall-id="580">String</code> or <code data-jscall-id="581">Vector&#123;String&#125;</code> to define a label per plot or per plot element &#40;e.g. marker&#41;</p></li><li data-jscall-id="582"><p data-jscall-id="583">the callback version of <code data-jscall-id="584">inspector_label</code> is now called with <code data-jscall-id="585">&#40;::Makie.PlotElement, ::Point&#41;</code></p></li><li data-jscall-id="586"><p data-jscall-id="587"><code data-jscall-id="588">DataInspector</code> is now per scene rather than global, meaning that <code data-jscall-id="589">DataInspector&#40;axis&#41;</code> only considers the plots in the axis.</p></li><li data-jscall-id="590"><p data-jscall-id="591">persistent tooltips have been added</p></li><li data-jscall-id="592"><p data-jscall-id="593"><code data-jscall-id="594">inspector_hover</code> and <code data-jscall-id="595">inspector_clear</code> have been removed</p></li><li data-jscall-id="596"><p data-jscall-id="597"><code data-jscall-id="598">DataInspector</code> attributes have been reorganized into a nested ComputeGraph. For example, <code data-jscall-id="599">inspector.attributes.indicator_color</code> is now available as <code data-jscall-id="600">inspector.attributes.indicator.color</code> or more simply <code data-jscall-id="601">inspector.indicator.color</code>. The tooltip is now also more style-able as more of its attributes are available under <code data-jscall-id="602">inspector.tooltip.&#91;...&#93;</code>.</p></li></ul><p data-jscall-id="603"><video controls="true" data-jscall-id="604" autoplay="true"><source data-jscall-id="605" src="../../bonito/mp4/datainspector11620325058017832536.mp4" type="video/mp4" /></video></p><h3 id="Extension" data-jscall-id="606">Extension</h3><p data-jscall-id="607">The extension interface of DataInspector has changed more drastically. Previously if you wanted a specialized tooltip for a recipe you needed to implement a <code data-jscall-id="608">show_data&#40;&#41;</code> method. Given the picked primitive plot, it should figure out the position of the tooltip, the displayed label, update the tooltip and optionally manage indicator plots. After the rework this functionality has been broken up into multiple components/methods. This means that if you just want to change the default label you no longer have to implement everything else as well.</p><p data-jscall-id="609"><img alt="From the picked plot to the tooltip" data-jscall-id="610" src="../../bonito/png/inspector-overview5732966332114005624.png" /></p><h4 id="Accessors" data-jscall-id="611">Accessors</h4><p data-jscall-id="612">The first function of the new interface is <code data-jscall-id="613">Makie.get_accessor&#40;plot, idx, plot_stack&#41;</code> which should produce a <code data-jscall-id="614">Makie.AbstractElementAccessor</code>. These accessors abstract the element of the plot that has been picked, i.e. the element the cursor is hovering. This can be, for example, a <code data-jscall-id="615">Makie.IndexedAccessor&#123;1&#125;</code> referring to the n-th marker of a scatter plot, or a <code data-jscall-id="616">Makie.InterpolatedAccessor&#123;2&#125;</code> referring to an interpolated point on a surface plot. When a recipe has a different data format from its child plots, i.e. a different number of data points &#40;e.g. errorbars&#41;, a different dimensionality &#40;e.g. spy&#41; or different interpolation behavior &#40;e.g. barplot&#41;, it should add a method here.</p><p data-jscall-id="617">The arguments of the <code data-jscall-id="618">get_accessor</code> function are the <code data-jscall-id="619">plot</code> for which the accessor should be produced, the <code data-jscall-id="620">idx</code> of the underlying <code data-jscall-id="621">pick</code> call and the <code data-jscall-id="622">plot_stack</code> containing a trace down to the plot returned by <code data-jscall-id="623">pick</code>. When you need to extend this method, you can usually transform the results of the child plot types.</p><pre data-jscall-id="624"><code class="language-julia" data-jscall-id="625">
+function Makie.get_accessor&#40;plot::MyPlot, idx, plot_stack::Tuple&#123;&#60;:ChildPlotType, Vararg&#123;Plot&#125;&#125;&#41;
+    accessor &#61; Makie.get_accessor&#40;first&#40;plot_stack&#41;, idx, Base.tail&#40;plot_stack&#41;&#41;
+    # grab the indices &#40;and interpolation information&#41; and adjust them to fit
+    # your plot type
+    return Makie.IndexedAccessor&#40;my_idx, my_size&#41;
+end</code></pre><p data-jscall-id="626"><img alt="Accessors for a marker and for an interpolated point" data-jscall-id="627" src="../../bonito/png/inspector-accessors1473140545176580197.png" /></p><h4 id="Tooltip Positions" data-jscall-id="628">Tooltip Positions</h4><p data-jscall-id="629">The second function you can extend is <code data-jscall-id="630">get_tooltip_position&#40;element::PlotElement&#123;&#60;:PlotType&#125;&#41;</code>. It is responsible for extracting the position of the tooltip from a plot. To do this it gets a <code data-jscall-id="631">PlotElement</code> which bundles the accessor with the &#40;top level&#41; plot. When accessing plot attributes or arguments from a PlotElement, the index/interpolation it includes is automatically applied.</p><p data-jscall-id="632">This method typically needs to be implemented when a specialized <code data-jscall-id="633">get_accessor</code> is implemented, or if the tooltip should be moved from its default position. Since the <code data-jscall-id="634">PlotElement</code> automates picking the correct &#40;interpolated&#41; element, this method usually just grabs a few values and combines them. For example:</p><pre data-jscall-id="635"><code class="language-julia" data-jscall-id="636">
+function Makie.get_tooltip_position&#40;element::PlotElement&#123;&#60;:MyPlot&#125;&#41;
+    x &#61; element.xs
+    y &#61; element.ys
+    flip &#61; element.direction &#61;&#61;&#61; :x
+    return ifelse&#40;flip, Point&#40;y, x&#41;, Point&#40;x, y&#41;&#41;
+end</code></pre><p data-jscall-id="637">Note that these methods should not be defined recursively. Doing so may cause the tooltip to use the wrong transformations.</p><p data-jscall-id="638"><img alt="Tooltip positions of a vertical and a horizontal barplot" data-jscall-id="639" src="../../bonito/png/inspector-positions10671699828241375890.png" /></p><h4 id="Tooltip Labels" data-jscall-id="640">Tooltip Labels</h4><p data-jscall-id="641">The &#40;default&#41; tooltip labels are similarly generated from a <code data-jscall-id="642">PlotElement</code> using <code data-jscall-id="643">get_default_tooltip_label&#40;element, pos&#41;</code>, where <code data-jscall-id="644">pos</code> is the tooltip position from above. This method can return either data to be transformed into a string, or a string itself.</p><pre data-jscall-id="645"><code class="language-julia" data-jscall-id="646">
+Makie.get_default_tooltip_label&#40;element::PlotElement&#123;&#60;:MyPlot&#125;, pos&#41; &#61; element.ys</code></pre><p data-jscall-id="647">You can also overwrite <code data-jscall-id="648">get_default_tooltip_label&#40;formatter, element, pos&#41;</code> if you want to avoid or directly use the string formatter.</p><pre data-jscall-id="649"><code class="language-julia" data-jscall-id="650">
+function Makie.get_default_tooltip_label&#40;formatter, element::PlotElement&#123;&#60;:MyPlot&#125;, pos&#41;
+    return &#34;Count &#34; * Makie.apply_tooltip_format&#40;formatter, element.ys&#41;
+end</code></pre><p data-jscall-id="651">These functions will be skipped if <code data-jscall-id="652">inspector_label</code> is set for the plot.</p><p data-jscall-id="653"><img alt="Default and custom tooltip labels" data-jscall-id="654" src="../../bonito/png/inspector-labels9208513199631839747.png" /></p><h4 id="Indicators" data-jscall-id="655">Indicators</h4><p data-jscall-id="656">To add indicators to a DataInspector tooltip <code data-jscall-id="657">update_indicator&#33;&#40;inspector::DataInspector, element::PlotElement, position&#41;</code> should be implemented. An indicator is one or multiple plots that typically highlight the selected element in some way. For example, an indicator could draw a line around the element. The method should calculate whatever is needed for the indicator, e.g. the path of the outline, and update the respective indicator plot accordingly.</p><pre data-jscall-id="658"><code class="language-julia" data-jscall-id="659">
+function Makie.update_indicator&#33;&#40;inspector::DataInspector, element::PlotElement&#123;&#60;:MyPlot&#125;, pos&#41;
+    # calculate data
+    x &#61; element.xs
+    y &#61; element.ys
+    path &#61; Point3f&#91;&#40;x-5, y-5, 0&#41;, &#40;x&#43;5, y-5, 0&#41;, &#40;x&#43;5, y&#43;5, 0&#41;, &#40;x-5, y&#43;5, 0&#41;, &#40;x-5, y-5, 0&#41;&#93;
+
+    # update indicator plot
+    indicator &#61; Makie.get_indicator_plot&#40;inspector, Lines&#41;
+    Makie.update&#33;&#40;indicator, arg1 &#61; path, visible &#61; true&#41;
+
+    return indicator
+end</code></pre><p data-jscall-id="660"><code data-jscall-id="661">get_indicator_plot&#40;&#41;</code> returns a plot of a given type that is cached in the <code data-jscall-id="662">DataInspector</code> object. This is to prevent constant deletion and recreation of plots. For this to work the plot type needs to have a <code data-jscall-id="663">construct_indicator_plot&#40;&#41;</code> method:</p><pre data-jscall-id="664"><code class="language-julia" data-jscall-id="665">
+function Makie.construct_indicator_plot&#40;inspector::DataInspector, ::Type&#123;&#60;:Lines&#125;&#41;
+    a &#61; inspector.indicator
+    return lines&#33;&#40;
+        inspector.parent, Point3d&#91;&#93;, color &#61; a.color,
+        linewidth &#61; a.linewidth, linestyle &#61; a.linestyle,
+        visible &#61; false, inspectable &#61; false, depth_shift &#61; -1.0f-6,
+        transformation &#61; :nothing
+    &#41;
+end</code></pre><p data-jscall-id="666">Note that <code data-jscall-id="667">Lines</code>, <code data-jscall-id="668">LineSegments</code> and <code data-jscall-id="669">Scatter</code> already have definitions. This system may change some more in the future if more flexibility is needed.</p><p data-jscall-id="670"><img alt="Indicators of different plots" data-jscall-id="671" src="../../bonito/png/inspector-indicators5954353381355031611.png" /></p><h2 id="ComputePipeline" data-jscall-id="672">ComputePipeline</h2><h3 id="" data-jscall-id="673">Nested ComputeGraphs <a href="https://github.com/MakieOrg/Makie.jl/pull/5482" data-jscall-id="674">#5482</a>, <a href="https://github.com/MakieOrg/Makie.jl/pull/5620" data-jscall-id="675">#5620</a></h3><p data-jscall-id="676">Compute graphs now support &#40;virtual&#41; nesting. Nested nodes can be added to an existing graph by defining nesting paths:</p><pre data-jscall-id="677"><code class="language-julia" data-jscall-id="678">
+graph &#61; ComputeGraph&#40;&#41;
+
+add_input&#33;&#40;graph, :outer, :inner1, 1&#41;
+add_input&#33;&#40;graph, &#40;:outer, :inner2&#41;, 2&#41;
+add_input&#33;&#40;graph.outer, :inner3, 3&#41; # requires graph.outer to be accessible</code></pre><p data-jscall-id="679">These nodes can be accessed with:</p><pre data-jscall-id="680"><code class="language-julia" data-jscall-id="681">
+graph.outer.inner1
+graph&#91;:outer&#93;&#91;:inner1&#93;
+graph.outer&#91;:inner1&#93;
+graph&#91;Symbol&#40;&#34;outer.inner1&#34;&#41;&#93;</code></pre><p data-jscall-id="682">The nested graph <code data-jscall-id="683">graph.outer</code> can also be accessed. This will create a temporary <code data-jscall-id="684">ComputeGraphView</code>, encapsulating the nodes that are created under <code data-jscall-id="685">:outer</code>. Note that you can also create a view manually with <code data-jscall-id="686">ComputeGraphView&#40;graph, :outer&#41;</code>. If the <code data-jscall-id="687">:outer</code> layer does not exist yet, the view will create it.</p><p data-jscall-id="688">To use nested nodes in computations you can address them as mentioned above. You can also address them with tuples, or create a computation relative to a nesting layer:</p><pre data-jscall-id="689"><code class="language-julia" data-jscall-id="690">
+# grabs nested nodes and creates graph.outer.output
+map&#33;&#40;graph, &#91;graph.outer.inner1, &#40;:outer, :inner2&#41;&#93;, &#40;:outer, :output&#41;&#41;
+
+# Symbol/Tuple paths relative to graph.outer. graph.other acts as absolute path
+map&#33;&#40;graph.outer, &#91;:inner1, graph.other&#93;, :output&#41;</code></pre><p data-jscall-id="691"><img alt="Computation relative to a nesting layer" data-jscall-id="692" src="../../bonito/png/nested-graph16412030792837176047.png" /></p><h3 id="" data-jscall-id="693">Branching Evaluation <a href="https://github.com/MakieOrg/Makie.jl/pull/5749" data-jscall-id="694">#5749</a></h3><p data-jscall-id="695">With Observables you can evaluate one of a number of inputs based on a condition:</p><pre data-jscall-id="696"><code class="language-julia" data-jscall-id="697">
+obs &#61; map&#40;selection_obs&#41; do selection
+    if selection &#61;&#61; ...
+        return input1&#91;&#93;
+    elseif ...
+        ...
+    end
+end</code></pre><p data-jscall-id="698">To make this possible with computations we added the <code data-jscall-id="699">select&#33;</code> function. It comes in two flavors, an <code data-jscall-id="700">ifelse</code>-like version picking one of two choices based on a bool node, and a indexing version which picks one of many choices based on an index node.</p><pre data-jscall-id="701"><code class="language-julia" data-jscall-id="702">
+select&#33;&#40;graph, condition, true_choice, false_choice, output&#41;
+# completely equivalent to:
+# map&#33;&#40;ifelse, graph, &#91;condition, true_choice, false_choice&#93;, output&#41;
+
+select&#33;&#40;graph, index_node, options, output&#41;
+# faster version of:
+# map&#33;&#40;&#40;i, args...&#41; -&#62; args&#91;i&#93;, &#91;index_node, options...&#93;, output&#41;</code></pre><p data-jscall-id="703"><img alt="Only the selected branch is computed" data-jscall-id="704" src="../../bonito/png/select-graph17557397578912543794.png" /></p><p data-jscall-id="705">Note that resolving a node within a computation, i.e. calling <code data-jscall-id="706">graph.x&#91;&#93;</code> within a <code data-jscall-id="707">map&#33;/register_computation&#33;</code> callback can lead to state corruption. As a result values may not travel down correctly when resolving dependent nodes and updating inputs may not mark nodes as outdated.</p><h3 id="" data-jscall-id="708">Modification tools <a href="https://github.com/MakieOrg/Makie.jl/pull/5852" data-jscall-id="709">#5852</a></h3><p data-jscall-id="710">We added more tools for modifying compute graphs:</p><ul class=" style_2" style="" data-jscall-id="711"><li data-jscall-id="712"><p data-jscall-id="713"><code data-jscall-id="714">add_node&#33;&#40;graph, key&#91;, value&#93;&#41;</code> creates a dummy node that can be used as an input for computations before it has a parent computation. Note that it either needs a <code data-jscall-id="715">value</code> or a parent computation to be resolvable.</p></li><li data-jscall-id="716"><p data-jscall-id="717"><code data-jscall-id="718">disconnect&#33;&#40;graph&#41;</code> disconnects the compute graph from all other graphs. This may leave behind dummy nodes.</p></li><li data-jscall-id="719"><p data-jscall-id="720"><code data-jscall-id="721">set_type&#33;&#40;node, type&#41;</code> initializes the type of a node. &#40;Or overwrites it with <code data-jscall-id="722">set_type&#33;&#40;node, type, true&#41;</code>.&#41; This can be useful to avoid the default type-pinning compute pipeline does.</p></li><li data-jscall-id="723"><p data-jscall-id="724"><code data-jscall-id="725">modify_edge&#33;&#40;edge&#91;; inputs, outputs, callback, ...&#93;&#41;</code> replaces the inputs, outputs or the callback of an existing edge depending on the given keyword arguments. Note that it is possible to create loops with this which will break the compute graph. You can use <code data-jscall-id="726">is_child_of&#40;child, parent&#41;</code> to check whether a change would create a loop.</p></li><li data-jscall-id="727"><p data-jscall-id="728"><code data-jscall-id="729">replace_output&#33;&#40;edge, replacements...&#41;</code> replaces outputs of an edge using <code data-jscall-id="730">old &#61;&#62; new</code> name pairs. This errors if a loop would be created by the replacements.</p></li><li data-jscall-id="731"><p data-jscall-id="732"><code data-jscall-id="733">push_input&#33;&#40;edge, node&#41;</code> adds a node to the inputs of an edge. This errors if a loop would be created.</p></li><li data-jscall-id="734"><p data-jscall-id="735"><code data-jscall-id="736">delete_input&#33;&#40;edge, node&#41;</code> removes the specified node from the inputs of an edge.</p></li><li data-jscall-id="737"><p data-jscall-id="738"><code data-jscall-id="739">delete_output&#33;&#40;edge, node&#41;</code> removes the specified node from the outputs of an edge.</p></li><li data-jscall-id="740"><p data-jscall-id="741"><code data-jscall-id="742">delete&#33;&#40;edge&#41;</code> removes an edge. Any previous edge output will become a dummy node as a result.</p></li><li data-jscall-id="743"><p data-jscall-id="744"><code data-jscall-id="745">move&#33;&#40;graph, node&#41;</code> moves the given node to the given compute graph.</p></li></ul><p data-jscall-id="746"><img alt="Effect of the modification tools on a graph" data-jscall-id="747" src="../../bonito/png/modification-tools10160175432859602034.png" /></p><h3 id="" data-jscall-id="748">&#40;BREAKING&#41; Controlling Update Propagation <a href="https://github.com/MakieOrg/Makie.jl/pull/5754" data-jscall-id="749">#5754</a> <a href="https://github.com/MakieOrg/Makie.jl/pull/5546" data-jscall-id="750">#5546</a></h3><p data-jscall-id="751">Before 0.25 you could return <code data-jscall-id="752">nothing</code> to mark outputs of a computation as unchanged. This has been replaced by <code data-jscall-id="753">skip_update</code> to free up <code data-jscall-id="754">nothing</code> as a valid output.</p><p data-jscall-id="755">We added the <code data-jscall-id="756">ExplicitUpdate&#40;value, rule&#41;</code> wrapper as a way for edge callbacks to control the propagation of their outputs.</p><pre data-jscall-id="757"><code class="language-julia" data-jscall-id="758">
+map&#33;&#40;graph, inputs, outputs&#41; do arg1, arg2, arg3
+    # Any dependent of output1 will run even if the value didn&#39;t change
+    output1 &#61; ExplicitUpdate&#40;arg1, :force&#41;
+    # output2 will not trigger any dependent to run even if the value changed
+    output2 &#61; ExplicitUpdate&#40;arg2, :deny&#41;
+    # Dependents will be triggered if the value changed &#40;default case&#41;
+    output3 &#61; ExplicitUpdate&#40;arg3, :auto&#41;
+    return output1, output2, output3
+end</code></pre><p data-jscall-id="759"><img alt="Which rule triggers dependent computations" data-jscall-id="760" src="../../bonito/png/explicit-update13390877605445259777.png" /></p><p data-jscall-id="761">Note that the <code data-jscall-id="762">ExplicitUpdate</code> wrapper does not get removed automatically to allow dependents to propagate forced updates further. You can use <code data-jscall-id="763">unwrap_explicit_update</code> to remove the wrapper or just access <code data-jscall-id="764">wrapped.data</code>. ComputeGraph <code data-jscall-id="765">Input</code>s now also have a <code data-jscall-id="766">force_update</code> field that can be set to <code data-jscall-id="767">true</code> directly, with <code data-jscall-id="768">ComputePipeline.enable_forced_updates&#33;&#40;input&#41;</code> or with <code data-jscall-id="769">add_input&#33;&#40;..., force_update &#61; true&#41;</code>.</p><h3 id="Minor Changes" data-jscall-id="770">Minor Changes</h3><ul class=" style_2" style="" data-jscall-id="771"><li data-jscall-id="772"><p data-jscall-id="773"><code data-jscall-id="774">onany</code>, <code data-jscall-id="775">map&#33;</code> and <code data-jscall-id="776">map</code> now allow up to 10 Observables before the first compute node. This should fix some issues with mixing Observables and compute nodes in those functions.</p></li><li data-jscall-id="777"><p data-jscall-id="778">Fixed some concurrency issues where multiple tasks could act on connected graphs, potentially overwriting each others state. This could cause updates/resolution to be delayed or lost.</p></li></ul><h2 id="Rendering" data-jscall-id="779">Rendering</h2><p data-jscall-id="780">Note that these changes are still somewhat experimental/WIP. There might be more changes to render order in Makie 0.26 and the RenderGraph architecture may eventually merge with Mantle.jl.</p><h3 id="" data-jscall-id="781">Render Order <a href="https://github.com/MakieOrg/Makie.jl/pull/5708" data-jscall-id="782">#5708</a></h3><p data-jscall-id="783">With the 0.25 release we reviewed our rendering code and pushed for more consistency across backends. Many of these changes fix subtle differences that may not be noticeable unless you directly interact with scenes. The rendering order can now be described with some simple pseudocode:</p><pre data-jscall-id="784"><code class="language-julia" data-jscall-id="785">
+function draw&#40;scene::Scene&#41;
+    if scene.clear
+        draw_rect&#40;scene.viewport&#91;&#93;, scene.backgroundcolor&#91;&#93;&#41;
+    end
+    for plot in sort&#40;scene.plots, by &#61; depth, reverse &#61; true&#41;
+        draw&#40;plot&#41;
+    end
+    for child in scene.children
+        draw&#40;child&#41;
+    end
+    return
+end</code></pre><p data-jscall-id="786">Rendering starts from the root of the scene tree. If a scene has <code data-jscall-id="787">clear &#61; true</code> it will wipe the content in its viewport and replace it with its background color. Then it will draw the plots contained in the scene, going back to front. And finally it will recursively draw each of its child scenes.</p><p data-jscall-id="788">Some notable changes:</p><ul class=" style_2" style="" data-jscall-id="789"><li data-jscall-id="790"><p data-jscall-id="791">Plots now sort locally within a scene, rather than globally. As a result <code data-jscall-id="792">translate&#33;&#40;&#41;</code> can no longer move a plot of one scene above a plot of a later drawn scene.</p></li><li data-jscall-id="793"><p data-jscall-id="794"><code data-jscall-id="795">clear &#61; true</code> now actually clears a region of the screen.</p></li><li data-jscall-id="796"><p data-jscall-id="797">Plots now have a <code data-jscall-id="798">zorder_shift</code> attribute which affects plot sorting in backends. In W/GLMakie this can be used to treat some transparency related artifacts.</p></li><li data-jscall-id="799"><p data-jscall-id="800">Scenes now have a <code data-jscall-id="801">zindex</code> by which they are sorted in <code data-jscall-id="802">parent_scene.children</code>. This can be used to keep a scene above or below other scenes.</p></li></ul><p data-jscall-id="803"><img alt="Scenes are drawn in the order of the scene tree and zindex" data-jscall-id="804" src="../../bonito/png/render-order15443112115776799669.png" /></p><h3 id="" data-jscall-id="805">RenderGraph &#40;GLMakie&#41; <a href="https://github.com/MakieOrg/Makie.jl/pull/4689" data-jscall-id="806">#4689</a></h3><p data-jscall-id="807">The render graph is a largely internal change for GLMakie. It abstracts the steps taken to render a figure/scene, i.e. scene clearing, plot rendering and running post processing steps. The main goal is to make rendering more malleable, so that we can add more &#40;potentially expensive&#41; post processing steps that are not on by default and can be enabled and combined by users at will, without a combinatorial explosion in complexity.</p><p data-jscall-id="808">The render graph is split up into two parts. One deals with &#34;global&#34; screen rendering steps which run once per frame and affect the whole screen. The other deals with rendering a scene, is defined and runs per scene.</p><p data-jscall-id="809"><img alt="Default render graphs" data-jscall-id="810" src="../../bonito/png/render-graph16741975929513265814.png" /></p><h4 id="Screen Render Graph" data-jscall-id="811">Screen Render Graph</h4><p data-jscall-id="812">The default screen render graph is</p><div class="markdown-body" data-jscall-id="813"><pre data-jscall-id="814"><code class="language-julia" data-jscall-id="815">using Makie
+Makie.default_screen_render_graph&#40;&#41; # fxaa &#61; false to exclude fxaa</code></pre><img data-jscall-id="816" src="../../bonito/png/cell_output_116438704269863625625.png" /></div><p data-jscall-id="817">The <code data-jscall-id="818">RenderStage</code> represents some code that runs in GLMakie, typically on the GPU. The code is implemented in the backend and matched by name. The inputs and outputs define what a <code data-jscall-id="819">RenderStage</code> reads from and writes to. They are represented by textures in GLMakie, whose formats are derived from the <code data-jscall-id="820">RenderGraph</code>. The stages here represent:</p><ul class=" style_2" style="" data-jscall-id="821"><li data-jscall-id="822"><p data-jscall-id="823"><code data-jscall-id="824">ScreenClear</code>: Prepares the frame for a new render, mainly by wiping color data from the last frame</p></li><li data-jscall-id="825"><p data-jscall-id="826"><code data-jscall-id="827">SceneProxy</code>: Acts as a stand-in for a scene <code data-jscall-id="828">RenderGraph</code>. The inputs and output define which textures the screen render graph will share with scene render graphs. This is also represented by an iteration through scenes in the backend.</p></li><li data-jscall-id="829"><p data-jscall-id="830"><code data-jscall-id="831">FXAA1</code> and <code data-jscall-id="832">FXAA2</code>: Two steps that apply FXAA &#40;anti-aliasing&#41;</p></li><li data-jscall-id="833"><p data-jscall-id="834"><code data-jscall-id="835">Display</code>: The final steps that copies the render to the display buffer</p></li></ul><p data-jscall-id="836">The screen render graph can be set in <code data-jscall-id="837">display&#40;fig, screen_render_graph &#61; ...&#41;</code> or <code data-jscall-id="838">GLMakie.activate&#33;&#40;screen_render_graph &#61; ...&#41;</code>.</p><h4 id="Scene Render Graph" data-jscall-id="839">Scene Render Graph</h4><p data-jscall-id="840">The default scene render graph is</p><div class="markdown-body" data-jscall-id="841"><pre data-jscall-id="842"><code class="language-julia" data-jscall-id="843">using Makie
+Makie.default_render_graph&#40;&#41; # ssao, oit can be enabled/disabled</code></pre><img data-jscall-id="844" src="../../bonito/png/cell_output_124603392566343553052.png" /></div><p data-jscall-id="845">It contains:</p><ul class=" style_2" style="" data-jscall-id="846"><li data-jscall-id="847"><p data-jscall-id="848"><code data-jscall-id="849">InputStage</code> and <code data-jscall-id="850">OutputStage</code>: The counterparts to the <code data-jscall-id="851">SceneProxy</code>. They define which inputs and outputs the scene render graph subscribes to. These must name-match the inputs and output of the <code data-jscall-id="852">SceneProxy</code>. Not all inputs and outputs need to be used.</p></li><li data-jscall-id="853"><p data-jscall-id="854"><code data-jscall-id="855">ZSort</code>: A CPU stage that sorts renderobjects &#40;plots&#41; associated with the current scene.</p></li><li data-jscall-id="856"><p data-jscall-id="857"><code data-jscall-id="858">SceneClear</code>: Prepares the scene for rendering by clearing the depth buffer and potentially the color buffer.</p></li><li data-jscall-id="859"><p data-jscall-id="860"><code data-jscall-id="861">Render</code>, <code data-jscall-id="862">OIT Render</code>: Renders renderobjects &#40;plots&#41; that fit some filter conditions. &#40;In this case plots are filtered based on <code data-jscall-id="863">plot.transparency</code>&#41;</p></li><li data-jscall-id="864"><p data-jscall-id="865"><code data-jscall-id="866">OIT</code>: Resolves Order Independent Transparency. With the given connectivity, this only reads plots rendered by <code data-jscall-id="867">OIT Render</code>.</p></li></ul><p data-jscall-id="868">The scene graph is saved in <code data-jscall-id="869">scene.render_graph</code>. It can be set through the global theme, e.g. <code data-jscall-id="870">with_theme&#40;render_graph &#61; ...&#41; do ... end</code> or by being passed to a <code data-jscall-id="871">Scene&#40;..., render_graph &#61; ...&#41;</code>.</p><p data-jscall-id="872">Note that some settings related to post processing steps have moved into this render graph. Specifically <code data-jscall-id="873">scene.ssao::SSAO</code> has moved into <code data-jscall-id="874">RenderStage&#40;SSAO1&#41;</code> and <code data-jscall-id="875">RenderStage&#40;SSAO2&#41;</code>. These are included with <code data-jscall-id="876">Makie.default_render_graph&#40;ssao &#61; true&#41;</code>. The settings are saved in <code data-jscall-id="877">stage.attributes</code>, where they can be changed. The stages are reachable through <code data-jscall-id="878">graph&#91;:SSAO1&#93;</code> or <code data-jscall-id="879">graph.stages&#91;index_of_stage&#93;</code>.</p><p data-jscall-id="880"><img alt="The same plot without and with SSAO in the scene render graph" data-jscall-id="881" src="../../bonito/png/ssao10062324133676583769.png" /></p><h2 id="Smaller Fixes and Changes" data-jscall-id="882">Smaller Fixes and Changes</h2><h3 id="" data-jscall-id="883">Infinite <code data-jscall-id="884">barplot</code> <a href="https://github.com/MakieOrg/Makie.jl/pull/5412" data-jscall-id="885">#5412</a></h3><p data-jscall-id="886">Bars can now start at <code data-jscall-id="887">-Inf</code>, i.e. extend infinitely. This aims to improve log barplots, which previously had some cut-off point.</p><div class="markdown-body" data-jscall-id="888"><pre data-jscall-id="889"><code class="language-julia" data-jscall-id="890">f &#61; Figure&#40;size &#61; &#40;800, 400&#41;&#41;
+ys &#61; 2 .&#43; sin.&#40;1:6&#41;
+barplot&#40;f&#91;1, 1&#93;, 1:6, ys, fillto &#61; -Inf&#41;
+
+xs &#61; &#91;1, 2, 3, 1, 2, 3&#93;
+groups &#61; &#91;1, 1, 1, 2, 2, 2&#93;
+barplot&#40;f&#91;1, 2&#93;, xs, ys, stack &#61; groups, color &#61; groups, axis &#61; &#40;yscale &#61; log10,&#41;&#41;
+
+hist&#40;f&#91;1, 3&#93;, sin.&#40;1:100&#41;, axis &#61; &#40;yscale &#61; log10,&#41;&#41;
+f</code></pre><img data-jscall-id="891" src="../../bonito/png/cell_output_1310376125884307923164.png" /></div><h3 id="" data-jscall-id="892">Legend Visibility Toggles <a href="https://github.com/MakieOrg/Makie.jl/pull/5209" data-jscall-id="893">#5209</a></h3><p data-jscall-id="894">0.22.5 added functionality for toggling visibility of plots by clicking on their legend entries. This broke in 0.24 for most recipe plots due to stricter updating requirements of compute graphs. The problem was fixed in 0.25 by restructuring the related code.</p><p data-jscall-id="895">If you implemented your own <code data-jscall-id="896">LegendElement</code> type and added <code data-jscall-id="897">plots</code> for this functionality you can now remove them again. The plots are now tracked by <code data-jscall-id="898">LegendEntry</code> instead, which Makie manages.</p><p data-jscall-id="899"><video controls="true" data-jscall-id="900" autoplay="true"><source data-jscall-id="901" src="../../bonito/mp4/legend-toggle2597138124532533593.mp4" type="video/mp4" /></video></p><h3 id="" data-jscall-id="902">Reactive Legends <a href="https://github.com/MakieOrg/Makie.jl/pull/5672" data-jscall-id="903">#5672</a></h3><p data-jscall-id="904"><code data-jscall-id="905">Legend&#40;..., axis&#41;</code> now reacts to plots being added to or removed from the attached axis.</p><h3 id="" data-jscall-id="906">Creating and Deleting Many Plots <a href="https://github.com/MakieOrg/Makie.jl/pull/5899" data-jscall-id="907">#5899</a></h3><p data-jscall-id="908">The time it takes to add plots to a scene, or to remove them, no longer grows quadratically with their number. Measured before and after the pull request:</p><p data-jscall-id="909"><img alt="Time to create and delete many plots" data-jscall-id="910" src="../../bonito/png/performance10552477082304293258.png" /></p><h3 id="" data-jscall-id="911">Vector Patterns in CairoMakie <a href="https://github.com/MakieOrg/Makie.jl/pull/5582" data-jscall-id="912">#5582</a></h3><p data-jscall-id="913">Line patterns like <code data-jscall-id="914">color &#61; Pattern&#40;&#39;/&#39;&#41;</code> are now drawn as vector graphics, so hatched figures stay sharp at any size:</p><div class="markdown-body" data-jscall-id="915"><pre data-jscall-id="916"><code class="language-julia" data-jscall-id="917">using CairoMakie
+CairoMakie.activate&#33;&#40;&#41;
+
+patterns &#61; &#91;Pattern&#40;c, linecolor &#61; :black, backgroundcolor &#61; bg&#41; for &#40;c, bg&#41; in zip&#40;&#34;/\\x-|&#34;, Makie.wong_colors&#40;&#41;&#41;&#93;
+barplot&#40;
+    1:5, &#91;3, 5, 2, 6, 4&#93;, color &#61; patterns, strokewidth &#61; 1.5,
+    figure &#61; &#40;size &#61; &#40;600, 280&#41;,&#41;
+&#41;</code></pre><img data-jscall-id="918" src="../../bonito/png/cell_output_142508174124600496137.png" /></div><h3 id="More Changes" data-jscall-id="919">More Changes</h3><ul class=" style_2" style="" data-jscall-id="920"><li data-jscall-id="921"><p data-jscall-id="922">The help text of plots now lists their arguments, shows an example and groups the attributes by topic. Try <code data-jscall-id="923">?barplot</code> or <code data-jscall-id="924">?BarPlot.fillto</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5389" data-jscall-id="925">#5389</a></p></li><li data-jscall-id="926"><p data-jscall-id="927">Blocks which are hidden or covered no longer react to the mouse. <code data-jscall-id="928">is_mouse_target&#40;scene&#41;</code> runs the same check in your own code. <a href="https://github.com/MakieOrg/Makie.jl/pull/5702" data-jscall-id="929">#5702</a></p></li><li data-jscall-id="930"><p data-jscall-id="931"><code data-jscall-id="932">Axis</code> and <code data-jscall-id="933">Colorbar</code> now use the compute graph internally. <a href="https://github.com/MakieOrg/Makie.jl/pull/5546" data-jscall-id="934">#5546</a>, <a href="https://github.com/MakieOrg/Makie.jl/pull/5678" data-jscall-id="935">#5678</a></p></li><li data-jscall-id="936"><p data-jscall-id="937"><code data-jscall-id="938">Colorbar</code> shows units, dates and categories of the plot it belongs to, and now works with <code data-jscall-id="939">ticks</code> and <code data-jscall-id="940">tickformat</code> for categorical colors. <a href="https://github.com/MakieOrg/Makie.jl/pull/5673" data-jscall-id="941">#5673</a></p></li><li data-jscall-id="942"><p data-jscall-id="943"><code data-jscall-id="944">SliderGrid</code> can arrange vertical sliders in columns with <code data-jscall-id="945">horizontal &#61; false</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5819" data-jscall-id="946">#5819</a></p></li><li data-jscall-id="947"><p data-jscall-id="948"><code data-jscall-id="949">scene.onplot</code> notifies you about plots being added to or removed from a scene. <a href="https://github.com/MakieOrg/Makie.jl/pull/5672" data-jscall-id="950">#5672</a></p></li><li data-jscall-id="951"><p data-jscall-id="952"><code data-jscall-id="953">Textbox</code> can submit its content when it loses focus with <code data-jscall-id="954">submit_on_defocus &#61; true</code>, and <code data-jscall-id="955">Menu</code> closes with Escape. <a href="https://github.com/MakieOrg/Makie.jl/pull/5702" data-jscall-id="956">#5702</a></p></li><li data-jscall-id="957"><p data-jscall-id="958">Scenes and blocks that are deleted or no longer used are now freed from memory. <a href="https://github.com/MakieOrg/Makie.jl/pull/5702" data-jscall-id="959">#5702</a>, <a href="https://github.com/MakieOrg/Makie.jl/pull/5924" data-jscall-id="960">#5924</a></p></li></ul><h3 id="Other Breaking Changes" data-jscall-id="961">Other Breaking Changes</h3><ul class=" style_2" style="" data-jscall-id="962"><li data-jscall-id="963"><p data-jscall-id="964"><code data-jscall-id="965">FFMPEG_jll</code> is no longer installed with Makie, because it includes GPL licensed libraries. Add it with <code data-jscall-id="966">&#93;add FFMPEG_jll</code> to use <code data-jscall-id="967">record</code> or <code data-jscall-id="968">VideoStream</code>, or set your own binary with <code data-jscall-id="969">Makie.ffmpeg_path&#33;&#40;path&#41;</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5587" data-jscall-id="970">#5587</a></p></li><li data-jscall-id="971"><p data-jscall-id="972"><code data-jscall-id="973">xlims&#33;</code>, <code data-jscall-id="974">ylims&#33;</code>, <code data-jscall-id="975">zlims&#33;</code> and <code data-jscall-id="976">limits&#33;</code> no longer reverse an axis. Passing descending limits is an error now, use <code data-jscall-id="977">xreversed &#61; true</code> etc. instead. <a href="https://github.com/MakieOrg/Makie.jl/pull/5638" data-jscall-id="978">#5638</a></p></li><li data-jscall-id="979"><p data-jscall-id="980"><code data-jscall-id="981">merge</code> and <code data-jscall-id="982">merge&#33;</code> for <code data-jscall-id="983">Attributes</code> now follow the behavior of <code data-jscall-id="984">Dict</code>, i.e. later arguments win. <a href="https://github.com/MakieOrg/Makie.jl/pull/5332" data-jscall-id="985">#5332</a></p></li><li data-jscall-id="986"><p data-jscall-id="987"><code data-jscall-id="988">limits</code> in <code data-jscall-id="989">Colorbar</code> is deprecated in favor of <code data-jscall-id="990">colorrange</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5678" data-jscall-id="991">#5678</a></p></li><li data-jscall-id="992"><p data-jscall-id="993">Callbacks of compute graph inputs only receive the value, i.e. <code data-jscall-id="994">add_input&#33;&#40;value -&#62; ..., graph, name, value&#41;</code> instead of <code data-jscall-id="995">&#40;name, value&#41; -&#62; ...</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5571" data-jscall-id="996">#5571</a></p></li><li data-jscall-id="997"><p data-jscall-id="998">Axis interactions which used to set <code data-jscall-id="999">ax.targetlimits</code> should set <code data-jscall-id="1000">ax.localxlimits</code> and <code data-jscall-id="1001">ax.localylimits</code> instead, so that linked axes update too. <a href="https://github.com/MakieOrg/Makie.jl/pull/5546" data-jscall-id="1002">#5546</a></p></li><li data-jscall-id="1003"><p data-jscall-id="1004"><code data-jscall-id="1005">plot.mesh&#91;&#93;</code> can contain quads and polygons since <code data-jscall-id="1006">mesh</code> no longer converts them to triangles. The triangulated faces are available as <code data-jscall-id="1007">plot.faces&#91;&#93;</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5727" data-jscall-id="1008">#5727</a></p></li><li data-jscall-id="1009"><p data-jscall-id="1010">SSAO is enabled through the render graph of a scene, as described above. <a href="https://github.com/MakieOrg/Makie.jl/pull/4689" data-jscall-id="1011">#4689</a></p></li></ul><p data-jscall-id="1012">The full list of changes is in the <a href="https://github.com/MakieOrg/Makie.jl/blob/master/CHANGELOG.md" data-jscall-id="1013">changelog</a>.</p><h2 id="Pre 0.25 Changes" data-jscall-id="1014">Pre 0.25 Changes</h2><h3 id="" data-jscall-id="1015">Axis Hints <a href="https://github.com/MakieOrg/Makie.jl/pull/5375" data-jscall-id="1016">#5375</a></h3><p data-jscall-id="1017">We added a new interface function which provides default attributes to an axis, based on a plot. It is used when the plot automatically generates an axis, i.e. with non-mutating calls like <code data-jscall-id="1018">scatter&#40;...&#41;</code>.</p><div class="markdown-body" data-jscall-id="1019"><pre data-jscall-id="1020"><code class="language-julia" data-jscall-id="1021">using CairoMakie
+
+function Makie.preferred_axis_attributes&#40;::Type&#123;Axis&#125;, plot::Stem&#41;
+    title &#61; map&#40;ps -&#62; &#34;Stem Plot &#40;&#36;&#40;length&#40;ps&#41;&#41; points&#41;&#34;, plot&#91;1&#93;&#41;
+    return &#40;
+        title &#61; title,
+        xlabel &#61; &#34;x values&#34;, ylabel &#61; &#34;y values&#34;,
+        xgridstyle &#61; :dot, ygridstyle &#61; :dot,
+        xgridcolor &#61; &#40;:blue, 0.4&#41;, ygridcolor &#61; &#40;:red, 0.4&#41;
+    &#41;
+end
+
+# Attributes explicitly set with &#96;axis &#61; ...&#96; take precedence
+f, a, p &#61; stem&#40;range&#40;0, 2pi, 100&#41;, sin, axis &#61; &#40;ylabel &#61; &#34;sin&#34;, &#41;&#41;</code></pre><img data-jscall-id="1022" src="../../bonito/png/cell_output_1517921461410391190005.png" /></div><p data-jscall-id="1023">As exemplified, default attributes can be dynamic, reacting to arguments or attributes of the plot. Note however that the plot is not fully initialized when <code data-jscall-id="1024">preferred_axis_attributes&#40;&#41;</code> is called. Specifically the plot is not yet connected to a scene and has not called <code data-jscall-id="1025">plot&#33;&#40;plot&#41;</code> yet.</p><p data-jscall-id="1026">The default axis type is chosen by <code data-jscall-id="1027">preferred_axis_type</code> &#40;previously <code data-jscall-id="1028">args_preferred_axis</code>&#41;. This isn&#39;t new, but the method tree has been extended to include:</p><ul class=" style_2" style="" data-jscall-id="1029"><li data-jscall-id="1030"><p data-jscall-id="1031"><code data-jscall-id="1032">preferred_axis_type&#40;::Plot&#41;</code></p></li><li data-jscall-id="1033"><p data-jscall-id="1034"><code data-jscall-id="1035">preferred_axis_type&#40;::Plot, args...&#41;</code></p></li><li data-jscall-id="1036"><p data-jscall-id="1037"><code data-jscall-id="1038">preferred_axis_type&#40;args...&#41;</code></p></li></ul><h3 id="Recipe Projection" data-jscall-id="1039">Recipe Projection</h3><p data-jscall-id="1040">Some recipes need to transform their data into another space, for example to add pixel space offsets. Doing this correctly is quite complicated due to all the different attributes and transformations that may influence the total transformation. To simplify this process for recipes we added <code data-jscall-id="1041">register_projected_positions&#33;&#40;&#41;</code>. It builds up all the relevant computations and reacts to all the relevant inputs.</p><div class="markdown-body" data-jscall-id="1042"><pre data-jscall-id="1043"><code class="language-julia" data-jscall-id="1044">f, a, p &#61; scatter&#40;Rect2f&#40;0, 0, 1, 1&#41;&#41;
+register_projected_positions&#33;&#40;
+    p, Point2f, # optional target type for the output
+    input_name &#61; :positions,
+    output_name &#61; :pixel_positions,
+    input_space &#61; :space, # :space refers to the space attribute dynamically
+    output_space &#61; :pixel,
+&#41;
+text&#33;&#40;
+    a, p.pixel_positions, text &#61; string.&#40;1:4&#41;, space &#61; :pixel,
+    align &#61; &#40;:center, :center&#41;,
+    offset &#61; &#91;&#40;10, 10&#41;, &#40;-10, 10&#41;, &#40;-10, -10&#41;, &#40;10, -10&#41;&#93;
+&#41;
+f</code></pre><img data-jscall-id="1045" src="../../bonito/png/cell_output_165306165111653502536.png" /></div><p data-jscall-id="1046">A similar function also exists for transforming 2D data space directions into pixel space rotations, e.g. for rotating markers or text. This can be tricky because the rotations change when the aspect ratio is not 1 or if the transform function distorts space. The relevant function for that is <code data-jscall-id="1047">register_projected_rotations_2d&#33;&#40;&#41;</code>.</p><p data-jscall-id="1048"><img alt="Rotations that follow the curve on screen" data-jscall-id="1049" src="../../bonito/png/projected-rotations1481236630650179023.png" /></p><h3 id="Date Tick Improvements" data-jscall-id="1050">Date Tick Improvements</h3><p data-jscall-id="1051">Axes with dates and times pick better ticks and no longer repeat the same information in every label &#40;<a href="https://github.com/MakieOrg/Makie.jl/pull/5159" data-jscall-id="1052">#5159</a>&#41;. The date is only shown where it changes, with the time on a separate line:</p><div class="markdown-body" data-jscall-id="1053"><pre data-jscall-id="1054"><code class="language-julia" data-jscall-id="1055">using CairoMakie, Dates
+CairoMakie.activate&#33;&#40;&#41;
+
+f &#61; Figure&#40;size &#61; &#40;700, 450&#41;&#41;
+ys &#61; cumsum&#40;sin.&#40;1:12&#41;&#41;
+for &#40;i, T&#41; in enumerate&#40;&#91;Month, Day, Hour, Second&#93;&#41;
+    times &#61; DateTime&#40;2025, 6, 30, 17, 54, 56&#41; .&#43; T.&#40;1:12&#41;
+    lines&#40;f&#91;i, 1&#93;, times, ys, axis &#61; &#40;yticklabelsvisible &#61; false, yticksvisible &#61; false&#41;&#41;
+    Label&#40;f&#91;i, 2&#93;, string&#40;nameof&#40;T&#41;&#41;, rotation &#61; pi / 2, font &#61; :bold, tellheight &#61; false&#41;
+end
+f</code></pre><img data-jscall-id="1056" src="../../bonito/png/cell_output_173557414055275609056.png" /></div><p data-jscall-id="1057">You can also set ticks and formats yourself, e.g. <code data-jscall-id="1058">xticks &#61; &#40;dates, labels&#41;</code> or <code data-jscall-id="1059">xtickformat &#61; &#34;e, d.m.yyyy&#34;</code>.</p><h3 id="More From the 0.24 Releases" data-jscall-id="1060">More From the 0.24 Releases</h3><p data-jscall-id="1061">The 0.24 releases since the last blog post also added new recipes, for example <code data-jscall-id="1062">pathtext</code> &#40;<a href="https://github.com/MakieOrg/Makie.jl/pull/5596" data-jscall-id="1063">#5596</a>&#41;, <code data-jscall-id="1064">tricontour</code> &#40;<a href="https://github.com/MakieOrg/Makie.jl/pull/5682" data-jscall-id="1065">#5682</a>&#41; and contour labels that stay in the visible part of the axis &#40;<a href="https://github.com/MakieOrg/Makie.jl/pull/5831" data-jscall-id="1066">#5831</a>&#41;:</p><div class="markdown-body" data-jscall-id="1067"><pre data-jscall-id="1068"><code class="language-julia" data-jscall-id="1069">using CairoMakie
+CairoMakie.activate&#33;&#40;&#41;
+
+f &#61; Figure&#40;size &#61; &#40;900, 300&#41;&#41;
+xs &#61; range&#40;0, 2pi, 200&#41;
+curve &#61; Point2f.&#40;xs, sin.&#40;xs&#41;&#41;
+ax &#61; Axis&#40;f&#91;1, 1&#93;, title &#61; &#34;pathtext&#34;, limits &#61; &#40;nothing, &#40;-2, 2&#41;&#41;&#41;
+lines&#33;&#40;ax, curve, color &#61; :gray70&#41;
+pathtext&#33;&#40;ax, curve, text &#61; &#34;text flowing along a curve&#34;, align &#61; &#40;:center, :bottom&#41;, offset &#61; 5&#41;
+
+ps &#61; &#91;Point2f&#40;sqrt&#40;i&#41; * cos&#40;2.4i&#41;, sqrt&#40;i&#41; * sin&#40;2.4i&#41;&#41; for i in 1:1500&#93; ./ 20
+z &#61; &#91;sin&#40;3p&#91;1&#93;&#41; * cos&#40;3p&#91;2&#93;&#41; for p in ps&#93;
+tricontour&#40;f&#91;1, 2&#93;, first.&#40;ps&#41;, last.&#40;ps&#41;, z, axis &#61; &#40;title &#61; &#34;tricontour&#34;,&#41;&#41;
+scatter&#33;&#40;ps, color &#61; :gray80, markersize &#61; 2&#41;
+
+grid &#61; range&#40;-3, 3, 100&#41;
+contour&#40;f&#91;1, 3&#93;, grid, grid, &#40;x, y&#41; -&#62; x^2 &#43; 2y^2 &#43; x * y, labels &#61; true, axis &#61; &#40;title &#61; &#34;contour labels&#34;,&#41;&#41;
+f</code></pre><img data-jscall-id="1070" src="../../bonito/png/cell_output_185641572921244768163.png" /></div><p data-jscall-id="1071">These are some of the other additions:</p><ul class=" style_2" style="" data-jscall-id="1072"><li data-jscall-id="1073"><p data-jscall-id="1074"><code data-jscall-id="1075">pathtext</code> can also label the arrows of an <code data-jscall-id="1076">annotation</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5596" data-jscall-id="1077">#5596</a></p></li><li data-jscall-id="1078"><p data-jscall-id="1079"><code data-jscall-id="1080">StageCamera</code> is a 3D camera with photographic settings, which lets you change angle and focal length without changing the size of your subject. <a href="https://github.com/MakieOrg/Makie.jl/pull/5472" data-jscall-id="1081">#5472</a></p></li><li data-jscall-id="1082"><p data-jscall-id="1083"><code data-jscall-id="1084">Menu</code> can be searched by typing. <a href="https://github.com/MakieOrg/Makie.jl/pull/5642" data-jscall-id="1085">#5642</a></p></li><li data-jscall-id="1086"><p data-jscall-id="1087">WGLMakie can replace widgets with native HTML elements with <code data-jscall-id="1088">WGLMakie.activate&#33;&#40;use_html_widgets &#61; true&#41;</code>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5285" data-jscall-id="1089">#5285</a></p></li><li data-jscall-id="1090"><p data-jscall-id="1091">GLMakie can render without a display server, e.g. on a cluster or in CI. <a href="https://github.com/MakieOrg/Makie.jl/pull/5870" data-jscall-id="1092">#5870</a></p></li><li data-jscall-id="1093"><p data-jscall-id="1094"><code data-jscall-id="1095">record</code> can write <code data-jscall-id="1096">.mov</code> files with a transparent background. <a href="https://github.com/MakieOrg/Makie.jl/pull/5764" data-jscall-id="1097">#5764</a></p></li><li data-jscall-id="1098"><p data-jscall-id="1099">Text in SVG and PDF files from CairoMakie can be selected and edited as a whole in vector graphics editors. <a href="https://github.com/MakieOrg/Makie.jl/pull/5561" data-jscall-id="1100">#5561</a></p></li><li data-jscall-id="1101"><p data-jscall-id="1102"><code data-jscall-id="1103">Resampler</code> is 2-9x faster thanks to <a href="https://github.com/ProjectTorreyPines/FastInterpolations.jl" data-jscall-id="1104">FastInterpolations</a>. <a href="https://github.com/MakieOrg/Makie.jl/pull/5706" data-jscall-id="1105">#5706</a></p></li><li data-jscall-id="1106"><p data-jscall-id="1107"><code data-jscall-id="1108">datashader</code> updates 100 million points in 26 ms instead of 47 ms. <a href="https://github.com/MakieOrg/Makie.jl/pull/5750" data-jscall-id="1109">#5750</a></p></li><li data-jscall-id="1110"><p data-jscall-id="1111">Units from DynamicQuantities.jl work the same way as those from Unitful.jl. <a href="https://github.com/MakieOrg/Makie.jl/pull/5280" data-jscall-id="1112">#5280</a></p></li></ul></div><div data-jscall-id="1113"><script data-jscall-id="1114" src="../../bonito/js/highlight.pack13102628173626074447.js"></script><script data-jscall-id="1115">hljs.highlightAll()</script></div></div></div></div><div class="w-full flex justify-center mt-14" style="border-top: 1px solid var(--border)" data-jscall-id="1116"><div class="max-w-6xl w-full px-4 py-8 flex flex-wrap gap-4 items-center text-sm" data-jscall-id="1117"><span class="text-gray-500" data-jscall-id="1118">© 2026 MakieOrg</span><div class="grow" data-jscall-id="1119"></div><a class="text-gray-500 hover:underline" href="https://github.com/MakieOrg/Makie.jl" data-jscall-id="1120" target="_blank">GitHub</a><a class="text-gray-500 hover:underline" href="https://docs.makie.org" data-jscall-id="1121" target="_blank">Docs</a><a class="text-gray-500 hover:underline" href="../../blog" data-jscall-id="1122">Blog</a></div></div><div data-jscall-id="1123"><script async="true" defer="true" data-jscall-id="1124" src="https://api.makie.org/latest.js"></script><noscript data-jscall-id="1125"><img alt="" data-jscall-id="1126" src="https://api.makie.org/noscript.gif" referrerpolicy="no-referrer-when-downgrade" /></noscript></div></body></html>
