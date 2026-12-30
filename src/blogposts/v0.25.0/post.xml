@@ -1,9 +1,9 @@
 <item>
   <title>Makie v0.25.0</title>
   <link>./blogposts/v0.25.0</link>
-  <description> TODO </description>
-  <pubDate>TODO</pubDate>
+  <description>New blocks for building GUIs, block recipes, upright images, mesh strokes, extendable text and much more.</description>
+  <pubDate>Wed, 30 Dec 2026 12:00:00</pubDate>
   <image>
-    <url>./images/wglmakie-benchmark.svg</url>
+    <url>./images/theme-dark.png</url>
   </image>
 </item>
